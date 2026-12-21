@@ -2,9 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>(function(){try{var c=JSON.parse(localStorage.getItem('bv_theme')||'{}'),f=/^\d\d:\d\d$/.test(c.from)?c.from:'16:00',t=/^\d\d:\d\d$/.test(c.to)?c.to:'07:00',d=new Date(),n=d.getHours()*60+d.getMinutes(),a=+f.slice(0,2)*60+ +f.slice(3),b=+t.slice(0,2)*60+ +t.slice(3),m=c.mode==='light'||c.mode==='dark'?c.mode:'auto';if(m==='dark'||(m==='auto'&&a!==b&&(a<b?n>=a&&n<b:n>=a||n<b)))document.documentElement.classList.add('dark')}catch(e){}})()</script>
   <title>BITVIET Studio</title>
   <meta name="theme-color" content="#F3E8FF">
   <meta name="color-scheme" content="light">
@@ -103,6 +102,8 @@ input[type=color]{width:100%;height:42px;border-radius:14px;border:1px solid rgb
 #bug-modal{z-index:90}
 .cv-chev{display:inline-block;flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-3px 3px 0 6px}
 #fs-gate{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(76,29,149,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header.sticky{padding-top:env(safe-area-inset-top)}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 #cv-sheet{position:fixed;inset:0;z-index:310;display:none;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #cv-sheet.open{display:flex}
 #cv-panel{width:100%;max-width:26rem;max-height:94vh;overflow:auto;padding:16px;background:rgba(255,255,255,.93);display:flex;flex-direction:column;gap:12px;border-radius:28px 28px 0 0}
@@ -112,14 +113,112 @@ input[type=color]{width:100%;height:42px;border-radius:14px;border:1px solid rgb
 .cv-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer}
 .cv-sel-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cv-sel:disabled{opacity:.55;cursor:not-allowed}
-input[type=checkbox]{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:6px;border:0;margin:0;flex:none;vertical-align:middle;cursor:pointer;background:var(--cv-cb-off) center/contain no-repeat}
-input[type=checkbox]:checked{background-image:var(--cv-cb-on)}
-input[type=checkbox]:focus-visible{outline:2px solid #8B5CF6;outline-offset:2px}
+input[type=checkbox]:not(.sw){-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:6px;border:0;margin:0;flex:none;vertical-align:middle;cursor:pointer;background:var(--cv-cb-off) center/contain no-repeat}
+input[type=checkbox]:not(.sw):checked{background-image:var(--cv-cb-on)}
+input[type=checkbox]:not(.sw):focus-visible{outline:2px solid #8B5CF6;outline-offset:2px}
 input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2)) 0 0/var(--p,50%) 100% no-repeat,rgba(148,163,184,.35)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border:0;background:var(--cv-thumb) center/contain no-repeat}
 input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2)) 0 0/var(--p,50%) 100% no-repeat,rgba(148,163,184,.35)}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:var(--cv-thumb) center/contain no-repeat}
+html.dark{color-scheme:dark}
+html.dark body{background:#0B0A1A;color:#E2E8F0}
+html.dark .blobs{background:radial-gradient(max(46vw,280px) max(46vw,280px) at 6% 4%,rgba(124,58,237,.34),transparent 70%),radial-gradient(max(40vw,250px) max(40vw,250px) at 94% 32%,rgba(190,24,93,.2),transparent 70%),radial-gradient(max(36vw,240px) max(36vw,240px) at 46% 98%,rgba(14,116,144,.26),transparent 70%),linear-gradient(135deg,#0B1020 0%,#140F2B 48%,#1C0F26 100%)}
+html.dark .blobs i{opacity:.16}
+html.dark .glass,html.dark .glass-card{background:linear-gradient(140deg,rgba(40,33,76,.84),rgba(22,19,46,.7));border-color:rgba(255,255,255,.1);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.12),inset 0 -1.5px 2px rgba(0,0,0,.35),0 18px 44px -18px rgba(0,0,0,.7)}
+html.dark .glass::before,html.dark .glass-card::before{background:linear-gradient(115deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.04) 100%)}
+html.dark .tabbar.glass{background:linear-gradient(140deg,rgba(40,33,76,.7),rgba(22,19,46,.55))}
+html.dark .glass-card [class*="bg-white"],html.dark .glass-card [class*="bg-purple-50"],html.dark .glass-card [class*="bg-slate-50"],html.dark .glass-card [class*="bg-slate-100"]{background-color:rgba(255,255,255,.07)!important}
+html.dark #add-counter-modal>div{background:rgba(30,27,56,.94)!important;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.12),0 30px 70px -20px rgba(0,0,0,.8)}
+html.dark .pill-tab{color:#94A3B8}
+@media(hover:hover){html.dark .pill-tab:hover{color:#C4B5FD}}
+html.dark .pill-tab-active,html.dark .pill-tab-active:hover{color:#fff!important}
+html.dark .btn{color:#DDD6FE;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 12px -4px rgba(0,0,0,.5)}
+@media(hover:hover){html.dark .btn:hover{background:rgba(255,255,255,.15)}}
+html.dark .btn.pri{color:#fff;border-color:rgba(255,255,255,.25);background:linear-gradient(135deg,var(--a1),var(--a2))}
+html.dark .inp,html.dark textarea,html.dark input[type=color]{color:#F1F5F9;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+html.dark ::placeholder{color:#7C879B;opacity:1}
+html.dark .lbl,html.dark .metric span,html.dark .tpos{color:#94A3B8}
+html.dark .chip{color:#DDD6FE;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+html.dark .chip.on{color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
+html.dark .metric{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+html.dark .metric strong,html.dark .binary{color:#C4B5FD}
+html.dark .binary.empty{color:#64748B}
+html.dark .out{color:#DDD6FE;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+html.dark .meter{background:rgba(255,255,255,.12)}
+html.dark .cc{color:#F1F5F9;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);box-shadow:none}
+@media(hover:hover){html.dark .cc:hover{background:#3B2F7A}}
+html.dark .fm-i{color:#DDD6FE;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+html.dark .fm-i.on{color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
+html.dark .toast{background:rgba(30,27,56,.96);color:#E9D5FF;border-color:rgba(255,255,255,.14)}
+html.dark .mdl{background:rgba(2,6,23,.62)}
+html.dark .editor-watermark{color:#94A3B8}
+html.dark .swatch,html.dark .picked-chip{border-color:rgba(255,255,255,.35)}
+html.dark #cv-sheet{background:rgba(2,6,23,.62)}
+html.dark #cv-panel{background:rgba(30,27,56,.97)}
+html.dark #cv-head{color:#F1F5F9}
+html.dark .cv-list{background:rgba(255,255,255,.06)}
+html.dark .cv-audio{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.cv-list{background:rgba(255,255,255,.65)}
+.cv-audio{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9)}
+#more-view,#more-bar{scroll-margin-top:170px}
+html.dark .text-slate-900,html.dark .text-slate-800{color:#F1F5F9}
+html.dark .text-slate-700{color:#E2E8F0}
+html.dark .text-slate-600{color:#CBD5E1}
+html.dark .text-slate-500,html.dark .text-slate-400{color:#94A3B8}
+html.dark .text-slate-300{color:#64748B}
+html.dark .text-purple-950,html.dark .text-purple-900{color:#EDE9FE}
+html.dark .text-purple-800{color:#DDD6FE}
+html.dark .text-purple-700{color:#C4B5FD}
+html.dark .text-purple-600,html.dark .text-purple-500,html.dark .text-purple-400{color:#A78BFA}
+html.dark .text-pink-600{color:#F9A8D4}
+html.dark .text-rose-950,html.dark .text-rose-800{color:#FECDD3}
+html.dark .text-rose-600,html.dark .text-rose-500{color:#FDA4AF}
+html.dark .text-blue-950,html.dark .text-blue-800{color:#DBEAFE}
+html.dark .text-blue-600{color:#93C5FD}
+html.dark .text-emerald-800,html.dark .text-emerald-700{color:#A7F3D0}
+html.dark .text-emerald-600,html.dark .text-emerald-500{color:#6EE7B7}
+html.dark .text-amber-800{color:#FDE68A}
+html.dark .hover\:text-rose-500:hover{color:#FDA4AF}
+html.dark .bg-white,html.dark .bg-white\/90,html.dark .bg-white\/70,html.dark .bg-white\/60,html.dark .bg-white\/50,html.dark .bg-white\/40{background-color:rgba(255,255,255,.08)}
+html.dark .bg-slate-50{background-color:rgba(255,255,255,.06)}
+html.dark .bg-slate-100{background-color:rgba(255,255,255,.09)}
+html.dark .bg-slate-200{background-color:rgba(255,255,255,.14)}
+html.dark .bg-slate-300{background-color:rgba(255,255,255,.2)}
+html.dark .bg-purple-50,html.dark .bg-purple-50\/30,html.dark .bg-purple-50\/40,html.dark .bg-purple-50\/50,html.dark .bg-purple-50\/60{background-color:rgba(139,92,246,.1)}
+html.dark .bg-purple-100{background-color:rgba(139,92,246,.2)}
+html.dark .bg-purple-200,html.dark .bg-purple-200\/70{background-color:rgba(139,92,246,.3)}
+html.dark .bg-purple-300{background-color:rgba(139,92,246,.42)}
+html.dark .bg-pink-100{background-color:rgba(236,72,153,.2)}
+html.dark .bg-blue-100{background-color:rgba(59,130,246,.2)}
+html.dark .bg-blue-200\/70{background-color:rgba(59,130,246,.3)}
+html.dark .bg-emerald-50{background-color:rgba(16,185,129,.1)}
+html.dark .bg-emerald-100{background-color:rgba(16,185,129,.2)}
+html.dark .bg-rose-100{background-color:rgba(244,63,94,.2)}
+html.dark .bg-rose-200\/70{background-color:rgba(244,63,94,.3)}
+html.dark .bg-amber-100{background-color:rgba(245,158,11,.2)}
+html.dark .hover\:bg-slate-200:hover{background-color:rgba(255,255,255,.16)}
+html.dark .hover\:bg-slate-300:hover{background-color:rgba(255,255,255,.22)}
+html.dark .hover\:bg-purple-100:hover,html.dark .hover\:bg-purple-50\/50:hover,html.dark .hover\:bg-purple-50\/80:hover{background-color:rgba(139,92,246,.24)}
+html.dark .hover\:bg-purple-200:hover{background-color:rgba(139,92,246,.34)}
+html.dark .hover\:bg-emerald-100:hover{background-color:rgba(16,185,129,.28)}
+html.dark .border-white,html.dark .border-white\/80{border-color:rgba(255,255,255,.14)}
+html.dark .border-slate-100{border-color:rgba(255,255,255,.1)}
+html.dark .border-slate-200{border-color:rgba(255,255,255,.14)}
+html.dark .border-slate-300{border-color:rgba(255,255,255,.2)}
+html.dark .border-purple-100{border-color:rgba(167,139,250,.24)}
+html.dark .border-purple-200{border-color:rgba(167,139,250,.34)}
+html.dark .border-purple-300{border-color:rgba(167,139,250,.46)}
+html.dark .border-blue-100,html.dark .border-blue-200{border-color:rgba(147,197,253,.3)}
+html.dark .border-emerald-100,html.dark .border-emerald-200{border-color:rgba(110,231,183,.3)}
+html.dark .border-rose-100,html.dark .border-rose-200{border-color:rgba(253,164,175,.3)}
+html.dark .ring-purple-100,html.dark .focus\:ring-purple-100:focus{--tw-ring-color:rgba(167,139,250,.32)}
+html.dark .focus\:ring-blue-100:focus{--tw-ring-color:rgba(147,197,253,.3)}
+html.dark .focus\:ring-emerald-100:focus{--tw-ring-color:rgba(110,231,183,.3)}
+html.dark .focus\:ring-rose-100:focus{--tw-ring-color:rgba(253,164,175,.3)}
+html.dark .from-purple-50,html.dark .from-blue-50,html.dark .from-rose-50{--tw-gradient-from:rgba(139,92,246,.14);--tw-gradient-to:rgba(139,92,246,0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+html.dark .via-pink-50{--tw-gradient-stops:var(--tw-gradient-from),rgba(236,72,153,.1),var(--tw-gradient-to,rgba(236,72,153,0))}
+html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.dark .to-indigo-50\/60,html.dark .to-red-50\/60{--tw-gradient-to:rgba(236,72,153,.1)}
 .viz-checker{background-color:#fff!important;background-image:linear-gradient(45deg,#CBD5E1 25%,transparent 25%,transparent 75%,#CBD5E1 75%),linear-gradient(45deg,#CBD5E1 25%,transparent 25%,transparent 75%,#CBD5E1 75%)!important;background-size:20px 20px!important;background-position:0 0,10px 10px!important}
 @media(max-width:639px){#font-modal{align-items:flex-end}}
 .fm-i{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:12px;font-weight:800;font-size:13px;color:#4C1D95;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8)}
@@ -480,8 +579,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
               <i class="fa-solid fa-cloud-arrow-up text-purple-500"></i> Nguồn âm thanh đầu vào
             </h4>
 
-            <label class="w-full flex items-center justify-center px-4 py-4 rounded-2xl bg-white border-2 border-dashed border-purple-300 text-purple-700 font-black text-xs cursor-pointer hover:bg-purple-50/80 transition">
-              <i class="fa-solid fa-music text-lg me-2 text-purple-500"></i> Tải file nhạc lên (Tối đa 7 phút)
+            <label id="audio-dropzone" class="w-full flex items-center justify-center px-4 py-4 rounded-2xl bg-white border-2 border-dashed border-purple-300 text-purple-700 font-black text-xs cursor-pointer hover:bg-purple-50/80 transition">
+              <i class="fa-solid fa-music text-lg me-2 text-purple-500"></i> Kéo thả hoặc bấm để chọn file nhạc (Tối đa 7 phút)
               <input type="file" id="audio-file-input" accept="audio/mp3,audio/m4a,audio/wav,audio/*" onchange="handleAudioUpload(event)" class="hidden">
             </label>
 
@@ -700,9 +799,16 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
 
     <section id="sec-more" class="space-y-6 hidden">
 <div class="glass-card p-6 sm:p-8 space-y-5">
-<div><h2 class="text-2xl font-black text-slate-800 flex items-center gap-2"><span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-base">🧰</span>Hộp Đồ Nghề</h2><p class="text-xs text-slate-500 font-bold mt-1">Những công cụ nhỏ mà ai cũng cần đến mỗi ngày</p></div>
-<div id="more-chips" class="flex flex-wrap gap-2"></div>
+<div id="more-bar" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+<div><h2 class="text-2xl font-black text-slate-800 flex items-center gap-2"><span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-base">🧰</span>Hộp Đồ Nghề</h2><p class="text-xs text-slate-500 font-bold mt-1">Những công cụ nhỏ mà ai cũng cần đến mỗi ngày · <span id="more-count"></span></p></div>
+<input id="more-q" class="inp sm:max-w-xs" type="text" placeholder="Tìm công cụ..." autocomplete="off" enterkeyhint="search" aria-label="Tìm công cụ">
+</div>
+<div id="more-home" class="space-y-7"></div>
+<div id="more-view" class="hidden space-y-4">
+<div class="flex items-center gap-3"><button type="button" id="more-back" class="btn shrink-0"><i class="fa-solid fa-chevron-left"></i> Tất cả công cụ</button><h3 id="more-title" class="text-xl font-black text-slate-800 truncate"></h3></div>
+<div id="more-chips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 <div id="more-body" class="rounded-3xl bg-white/40 border border-white/80 p-5 sm:p-6"></div>
+</div>
 </div>
     </section>
 
@@ -773,6 +879,22 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
         <button class="btn hidden" id="kd-sh">📤 Chia sẻ</button>
         <a class="btn text-center" id="kd-ex" href="#" target="_blank" rel="noopener">Mở trên KLIPY</a>
       </div>
+    </div>
+  </div>
+  <div id="theme-modal" class="mdl">
+    <div class="glass-card w-full p-5 space-y-4" style="max-width:26rem;max-height:94vh;overflow:auto" role="dialog" aria-modal="true" aria-label="Chế độ sáng tối">
+      <div class="flex items-center justify-between gap-3"><h3 class="text-lg font-black text-slate-800">🌙 Chế độ sáng / tối</h3><button type="button" class="btn !px-3" id="th-x" aria-label="Đóng">✕</button></div>
+      <div id="th-modes" class="grid grid-cols-1 gap-2">
+        <button type="button" class="chip !rounded-2xl !py-3 text-left" data-m="auto"><b class="block text-xs">⏰ Tự động theo giờ</b><span id="th-auto-sub" class="block text-[10px] font-bold opacity-80"></span></button>
+        <button type="button" class="chip !rounded-2xl !py-3 text-left" data-m="light"><b class="block text-xs">☀️ Luôn sáng</b></button>
+        <button type="button" class="chip !rounded-2xl !py-3 text-left" data-m="dark"><b class="block text-xs">🌙 Luôn tối</b></button>
+      </div>
+      <div id="th-sched" class="rounded-2xl bg-white/50 border border-white/80 p-3 space-y-3 transition">
+        <div><div class="lbl">🌙 Bật chế độ tối lúc</div><div class="grid grid-cols-2 gap-2"><select id="th-fh" class="inp" aria-label="Giờ bật chế độ tối"><option value="00">00 giờ</option><option value="01">01 giờ</option><option value="02">02 giờ</option><option value="03">03 giờ</option><option value="04">04 giờ</option><option value="05">05 giờ</option><option value="06">06 giờ</option><option value="07">07 giờ</option><option value="08">08 giờ</option><option value="09">09 giờ</option><option value="10">10 giờ</option><option value="11">11 giờ</option><option value="12">12 giờ</option><option value="13">13 giờ</option><option value="14">14 giờ</option><option value="15">15 giờ</option><option value="16">16 giờ</option><option value="17">17 giờ</option><option value="18">18 giờ</option><option value="19">19 giờ</option><option value="20">20 giờ</option><option value="21">21 giờ</option><option value="22">22 giờ</option><option value="23">23 giờ</option></select><select id="th-fm" class="inp" aria-label="Phút bật chế độ tối"><option value="00">00 phút</option><option value="05">05 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="20">20 phút</option><option value="25">25 phút</option><option value="30">30 phút</option><option value="35">35 phút</option><option value="40">40 phút</option><option value="45">45 phút</option><option value="50">50 phút</option><option value="55">55 phút</option></select></div></div>
+        <div><div class="lbl">☀️ Tắt chế độ tối (về sáng) lúc</div><div class="grid grid-cols-2 gap-2"><select id="th-th" class="inp" aria-label="Giờ tắt chế độ tối"><option value="00">00 giờ</option><option value="01">01 giờ</option><option value="02">02 giờ</option><option value="03">03 giờ</option><option value="04">04 giờ</option><option value="05">05 giờ</option><option value="06">06 giờ</option><option value="07">07 giờ</option><option value="08">08 giờ</option><option value="09">09 giờ</option><option value="10">10 giờ</option><option value="11">11 giờ</option><option value="12">12 giờ</option><option value="13">13 giờ</option><option value="14">14 giờ</option><option value="15">15 giờ</option><option value="16">16 giờ</option><option value="17">17 giờ</option><option value="18">18 giờ</option><option value="19">19 giờ</option><option value="20">20 giờ</option><option value="21">21 giờ</option><option value="22">22 giờ</option><option value="23">23 giờ</option></select><select id="th-tm" class="inp" aria-label="Phút tắt chế độ tối"><option value="00">00 phút</option><option value="05">05 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="20">20 phút</option><option value="25">25 phút</option><option value="30">30 phút</option><option value="35">35 phút</option><option value="40">40 phút</option><option value="45">45 phút</option><option value="50">50 phút</option><option value="55">55 phút</option></select></div></div>
+      </div>
+      <p id="th-state" class="text-[11px] font-bold text-slate-500"></p>
+      <div class="flex gap-2"><button type="button" class="btn flex-1" id="th-reset">Mặc định 16:00 - 07:00</button><button type="button" class="btn pri flex-1" id="th-done">Xong</button></div>
     </div>
   </div>
   <div id="viz-edit-modal" class="mdl">
@@ -1403,9 +1525,11 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
     let recordedChunks = [];
     let isRecordingVideo = false;
     let isMicRecording = false;
+    let mediaElSrc = null;
 
     const canvas = document.getElementById('visualizer-canvas');
     const ctx = canvas.getContext('2d');
+    const mainCtx = ctx, mainCanvas = canvas;
     const vizGrad = (() => { const g = ctx.createLinearGradient(0, canvas.height, 0, 0); g.addColorStop(0, '#8B5CF6'); g.addColorStop(1, '#EC4899'); return g; })();
     let vizOn = false, vizData = null;
 
@@ -1427,11 +1551,11 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
       } else vizBgFill = '#0F172A';
     }
 
-    function paintVizBg() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function paintVizBg(g = ctx, cv = canvas) {
+      g.clearRect(0, 0, cv.width, cv.height);
       if (vizCfg.bg === 'transparent') return;
-      ctx.fillStyle = vizBgFill;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      g.fillStyle = vizBgFill;
+      g.fillRect(0, 0, cv.width, cv.height);
     }
 
     function vizAudioActive() {
@@ -1440,27 +1564,26 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
     }
 
     const EVEN_FLOOR = 15, EVEN_MIN_AVG = 8, EVEN_TAU = 1.2;
-    const evenOut = new Uint8Array(VIZ_N);
-    const evenAvg = new Float32Array(VIZ_N);
-    let evenPos = null, evenKey = '', evenReady = false, evenT = 0;
+    const newEven = () => ({ out: new Uint8Array(VIZ_N), avg: new Float32Array(VIZ_N), pos: null, key: '', ready: false, t: 0 });
+    const evenLive = newEven();
 
-    function evenSpectrum(raw, sampleRate, fftSize) {
+    function evenSpectrum(raw, sampleRate, fftSize, st = evenLive, dtFixed) {
       const key = sampleRate + ':' + fftSize;
-      if (key !== evenKey) {
-        evenKey = key;
+      if (key !== st.key) {
+        st.key = key;
         const binHz = sampleRate / fftSize;
         const fMin = 60, fMax = Math.min(14000, sampleRate / 2 - binHz * 2);
-        evenPos = new Float32Array(VIZ_N + 1);
-        for (let i = 0; i <= VIZ_N; i++) evenPos[i] = (fMin * Math.pow(fMax / fMin, i / (VIZ_N - 1))) / binHz;
-        evenReady = false;
+        st.pos = new Float32Array(VIZ_N + 1);
+        for (let i = 0; i <= VIZ_N; i++) st.pos[i] = (fMin * Math.pow(fMax / fMin, i / (VIZ_N - 1))) / binHz;
+        st.ready = false;
       }
       const now = performance.now();
-      const dt = evenT ? Math.min(0.25, (now - evenT) / 1000) : 0.016;
-      evenT = now;
+      const dt = dtFixed !== undefined ? dtFixed : (st.t ? Math.min(0.25, (now - st.t) / 1000) : 0.016);
+      st.t = now;
       const a = 1 - Math.exp(-dt / EVEN_TAU);
       const last = raw.length - 1;
       for (let i = 0; i < VIZ_N; i++) {
-        const lo = evenPos[i], hi = evenPos[i + 1];
+        const lo = st.pos[i], hi = st.pos[i + 1];
         let v;
         if (hi - lo < 1) {
           const c = (lo + hi) / 2, k = Math.min(last - 1, Math.floor(c)), fr = c - k;
@@ -1471,12 +1594,12 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
           v = n ? sum / n : 0;
         }
         const vv = Math.max(0, v - EVEN_FLOOR);
-        if (!evenReady) evenAvg[i] = vv; else evenAvg[i] += (vv - evenAvg[i]) * a;
-        const scale = Math.max(evenAvg[i], EVEN_MIN_AVG) * 1.1;
-        evenOut[i] = Math.round(255 * Math.tanh(vv / scale));
+        if (!st.ready) st.avg[i] = vv; else st.avg[i] += (vv - st.avg[i]) * a;
+        const scale = Math.max(st.avg[i], EVEN_MIN_AVG) * 1.1;
+        st.out[i] = Math.round(255 * Math.tanh(vv / scale));
       }
-      evenReady = true;
-      return evenOut;
+      st.ready = true;
+      return st.out;
     }
 
     const demoOut = new Uint8Array(VIZ_N);
@@ -1516,6 +1639,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
       vizCfg.bg = b;
       buildVizBgFill();
       syncVizEditUI();
+      if (typeof fxSyncBtn === 'function') fxSyncBtn();
     }
 
     function setVizGrad() {
@@ -1526,7 +1650,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
 
     function setVizMode(m) {
       vizCfg.mode = m;
-      evenReady = false;
+      evenLive.ready = false;
       if (analyser) analyser.fftSize = m === 'even' ? 2048 : 256;
       syncVizEditUI();
     }
@@ -1574,10 +1698,12 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
 
       initAudioContext();
       if (sourceNode) sourceNode.disconnect();
-      sourceNode = audioCtx.createMediaElementSource(player);
+      if (!mediaElSrc) mediaElSrc = audioCtx.createMediaElementSource(player);
+      sourceNode = mediaElSrc;
       sourceNode.connect(analyser);
       analyser.connect(audioCtx.destination);
-      player.play();
+      player.play().catch(() => {});
+      if (typeof fxOnFile === 'function') fxOnFile(file);
     }
 
     async function toggleMicRecord() {
@@ -1592,6 +1718,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
           sourceNode.connect(analyser);
 
           isMicRecording = true;
+          if (typeof fxLeaveFile === 'function') fxLeaveFile();
           btn.classList.remove('bg-rose-500');
           btn.classList.add('bg-slate-800');
           btn.innerHTML = `<i class="fa-solid fa-square"></i> Dừng mic`;
@@ -1641,7 +1768,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
       }
     }
 
-    function drawVizFrame(dataArray) {
+    function drawVizFrame(dataArray, g2, cv2) {
+      const ctx = g2 || mainCtx, canvas = cv2 || mainCanvas;
       const bufferLength = dataArray.length;
       const L = vizCfg.len;
       const even = vizCfg.mode === 'even';
@@ -1719,6 +1847,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;background:v
     startViz();
 
     function toggleExportVideo() {
+      if (typeof fxToggle === 'function' && fxToggle()) return;
       const btnText = document.getElementById('export-btn-text');
       const includeAudio = document.getElementById('export-audio-toggle').checked;
 
@@ -2863,26 +2992,77 @@ const TOOLS = {
   }
 };
 
+const MORE_CATS = [
+  { n: 'Tính toán & Đời sống', i: '🧮', tone: 'bg-purple-100', k: ['calc', 'unit', 'bmi', 'age', 'money', 'words', 'roman', 'gpa'] },
+  { n: 'Thời gian & Giải trí', i: '⏱️', tone: 'bg-pink-100', k: ['clock', 'world', 'rand', 'split', 'tally', 'react', 'typing'] },
+  { n: 'Văn bản & Dữ liệu', i: '🔤', tone: 'bg-blue-100', k: ['text', 'code', 'morse', 'notes', 'bar'] },
+  { n: 'Hình ảnh & Âm thanh', i: '🎨', tone: 'bg-emerald-100', k: ['draw', 'img', 'pick', 'card', 'led', 'piano'] }
+];
+const MORE_DESC = {
+  calc: 'Máy tính bỏ túi có dấu ngoặc', unit: 'Chiều dài, khối lượng, nhiệt độ...', bmi: 'BMI, cân nặng lý tưởng, calo mỗi ngày', age: 'Tuổi, sinh nhật, cung hoàng đạo, âm lịch',
+  money: 'Vay vốn, tiết kiệm, chia hóa đơn, VAT', words: 'Đọc số tiền thành chữ tiếng Việt', roman: 'Đổi qua lại số thường và số La Mã', gpa: 'Điểm trung bình hệ 10 và hệ 4',
+  clock: 'Bấm giờ, đếm ngược, giờ thế giới', world: 'Đồng hồ kim của 12 thành phố', rand: 'Xúc xắc, đồng xu, số ngẫu nhiên, vòng quay', split: 'Chia nhóm và bốc thăm ngẫu nhiên',
+  tally: 'Bấm để đếm, tự lưu số đếm', react: 'Thử tốc độ phản xạ bằng mili giây', typing: 'Đo tốc độ gõ phím trong 30 giây',
+  text: 'Đếm chữ, đổi hoa thường, bỏ dấu, tạo slug', code: 'Base64, URL, JSON, UUID, SHA', morse: 'Chữ sang Morse, nghe và xem nháy sáng', notes: 'Ghi chú nhanh và việc cần làm', bar: 'Tạo mã vạch Code 128, tải ảnh PNG',
+  draw: 'Vẽ tự do, tẩy, hoàn tác, tải ảnh PNG', img: 'Thu nhỏ, đổi định dạng JPG, WebP, PNG', pick: 'Chạm vào ảnh để lấy mã màu HEX', card: 'Tạo ảnh trích dẫn đẹp để đăng mạng xã hội', led: 'Chữ chạy LED, bật toàn màn hình', piano: 'Đàn phím chạm hoặc gõ bàn phím'
+};
+const MORE_GRID = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3';
+const moreCat = k => MORE_CATS.find(c => c.k.includes(k)) || MORE_CATS[0];
+const moreRecent = () => { const v = LS.g('bv_more_recent', []); return Array.isArray(v) ? v.filter(k => TOOLS[k]).slice(0, 4) : []; };
+const moreEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const moreNorm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
+const moreCard = k => {
+  const t = TOOLS[k];
+  return `<button type="button" class="more-card text-left rounded-2xl p-3.5 flex flex-col gap-2 bg-white/60 border border-white/80 hover:shadow-lg active:scale-95 transition" data-t="${k}"><span class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl ${moreCat(k).tone}">${t.i}</span><span class="font-black text-sm text-slate-800 leading-tight">${moreEsc(t.n)}</span><span class="text-[11px] font-bold text-slate-500 leading-snug">${moreEsc(MORE_DESC[k] || '')}</span></button>`;
+};
+const moreHead = (i, n, c) => `<div class="flex items-center gap-2 mb-3"><span class="w-7 h-7 rounded-lg bg-purple-100 flex items-center justify-center text-sm">${i}</span><h3 class="font-black text-slate-800 text-sm">${n}</h3><span class="text-[11px] font-bold text-slate-400">${c}</span><div class="flex-1 h-px bg-purple-100"></div></div>`;
+
+function moreHome() {
+  const q = moreNorm($('more-q').value.trim()), root = $('more-home');
+  if (q) {
+    const hit = Object.keys(TOOLS).filter(k => moreNorm(TOOLS[k].n + ' ' + (MORE_DESC[k] || '')).includes(q));
+    root.innerHTML = hit.length ? `<div>${moreHead('🔍', 'Kết quả tìm kiếm', hit.length)}<div class="${MORE_GRID}">${hit.map(moreCard).join('')}</div></div>` : '<div class="text-center text-sm font-bold text-slate-500 py-10">Không tìm thấy công cụ phù hợp. Thử từ khóa khác nhé.</div>';
+    return;
+  }
+  const rec = moreRecent();
+  root.innerHTML = (rec.length ? `<div>${moreHead('🕘', 'Dùng gần đây', rec.length)}<div class="${MORE_GRID}">${rec.map(moreCard).join('')}</div></div>` : '') + MORE_CATS.map(c => `<div>${moreHead(c.i, c.n, c.k.length)}<div class="${MORE_GRID}">${c.k.map(moreCard).join('')}</div></div>`).join('');
+}
+
+function showMoreHome() {
+  clearInterval(moreTimer);
+  $('more-body').innerHTML = '';
+  $('more-view').classList.add('hidden');
+  $('more-bar').classList.remove('hidden');
+  $('more-home').classList.remove('hidden');
+  moreHome();
+  $('more-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function initMore() {
   moreReady = true;
-  const box = $('more-chips');
-  Object.entries(TOOLS).forEach(([k, t]) => {
-    const b = document.createElement('button');
-    b.className = 'chip';
-    b.dataset.t = k;
-    b.textContent = `${t.i} ${t.n}`;
-    b.onclick = () => showTool(k);
-    box.appendChild(b);
-  });
-  showTool('calc');
+  $('more-count').textContent = Object.keys(TOOLS).length + ' công cụ';
+  $('more-q').oninput = moreHome;
+  $('more-q').onkeydown = e => { if (e.key === 'Enter') { const c = $('more-home').querySelector('.more-card'); if (c) showTool(c.dataset.t); } };
+  $('more-home').onclick = e => { const b = e.target.closest('.more-card'); if (b) showTool(b.dataset.t); };
+  $('more-chips').onclick = e => { const b = e.target.closest('button[data-t]'); if (b) showTool(b.dataset.t); };
+  $('more-back').onclick = showMoreHome;
+  moreHome();
 }
 
 function showTool(k) {
-  clearInterval(moreTimer);
-  [...$('more-chips').children].forEach(b => b.classList.toggle('on', b.dataset.t === k));
   const t = TOOLS[k];
-  $('more-body').innerHTML = `<h3 class="text-xl font-black text-slate-800 mb-4">${t.i} ${t.n}</h3><div id="tool-root">${t.h || ''}</div>`;
+  if (!t) return;
+  clearInterval(moreTimer);
+  const c = moreCat(k);
+  LS.s('bv_more_recent', [k, ...moreRecent().filter(x => x !== k)].slice(0, 4));
+  $('more-bar').classList.add('hidden');
+  $('more-home').classList.add('hidden');
+  $('more-view').classList.remove('hidden');
+  $('more-title').innerHTML = `${t.i} ${moreEsc(t.n)}`;
+  $('more-chips').innerHTML = c.k.map(x => `<button type="button" class="chip whitespace-nowrap ${x === k ? 'on' : ''}" data-t="${x}">${TOOLS[x].i} ${moreEsc(TOOLS[x].n)}</button>`).join('');
+  $('more-body').innerHTML = `<div id="tool-root">${t.h || ''}</div>`;
   t.s($('tool-root'));
+  $('more-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 const dlURL = (u, n) => {
@@ -4743,11 +4923,250 @@ document.addEventListener('selectionchange', tbUpdate);
 ['keyup', 'input', 'pointerup'].forEach(ev => document.getElementById('editor-box').addEventListener(ev, tbUpdate));
 </script>
 <script>
+const FX = { buf: null, busy: false, seq: 0, supported: false, sup: null, url: '' };
+const FX_FPS = 30, FX_MAX = 420.5;
+
+const fxMux = (() => {
+  const enc = new TextEncoder();
+  const vint = n => { let len = 1; while (len < 8 && n >= Math.pow(2, 7 * len) - 1) len++; const o = new Uint8Array(len); let v = n; for (let i = len - 1; i >= 0; i--) { o[i] = v % 256; v = Math.floor(v / 256); } o[0] |= 128 >> (len - 1); return o; };
+  const be = (n, len) => { const o = new Uint8Array(len); let v = n; for (let i = len - 1; i >= 0; i--) { o[i] = v % 256; v = Math.floor(v / 256); } return o; };
+  const minLen = n => { let len = 1; while (len < 8 && n >= Math.pow(2, 8 * len)) len++; return len; };
+  const part = (...c) => ({ n: c.reduce((s, x) => s + (x.n !== undefined ? x.n : x.length), 0), p: c.flatMap(x => x.p || [x]) });
+  const el = (id, ...c) => { const body = part(...c); return part(Uint8Array.from(id), vint(body.n), body); };
+  const u = (id, n, len) => el(id, be(n, len || minLen(n)));
+  const f64 = (id, v) => { const b = new Uint8Array(8); new DataView(b.buffer).setFloat64(0, v); return el(id, b); };
+  const str = (id, s) => el(id, enc.encode(s));
+  const opusHead = () => { const b = new Uint8Array(19); b.set(enc.encode('OpusHead')); b[8] = 1; b[9] = 2; b[10] = 312 & 255; b[11] = 312 >> 8; b.set([0x80, 0xBB, 0, 0], 12); return b; };
+  const build = ({ w, h, dur, codec, vch, ach }) => {
+    const header = el([0x1A, 0x45, 0xDF, 0xA3], u([0x42, 0x86], 1), u([0x42, 0xF7], 1), u([0x42, 0xF2], 4), u([0x42, 0xF3], 8), str([0x42, 0x82], 'webm'), u([0x42, 0x87], 4), u([0x42, 0x85], 2));
+    const info = el([0x15, 0x49, 0xA9, 0x66], u([0x2A, 0xD7, 0xB1], 1000000), str([0x4D, 0x80], 'BITVIET'), str([0x57, 0x41], 'BITVIET'), f64([0x44, 0x89], dur * 1000));
+    const vt = el([0xAE], u([0xD7], 1), u([0x73, 0xC5], 1), u([0x83], 1), u([0x9C], 0), str([0x86], codec === 'vp8' ? 'V_VP8' : 'V_VP9'), el([0xE0], u([0xB0], w), u([0xBA], h)));
+    const tracks = ach.length
+      ? el([0x16, 0x54, 0xAE, 0x6B], vt, el([0xAE], u([0xD7], 2), u([0x73, 0xC5], 2), u([0x83], 2), u([0x9C], 0), str([0x86], 'A_OPUS'), el([0x63, 0xA2], opusHead()), u([0x56, 0xAA], 6500000), u([0x56, 0xBB], 80000000), el([0xE1], f64([0xB5], 48000), u([0x9F], 2))))
+      : el([0x16, 0x54, 0xAE, 0x6B], vt);
+    const blocks = [];
+    vch.forEach(c => blocks.push({ t: c.t, tr: 1, key: c.key, d: c.d }));
+    ach.forEach(c => blocks.push({ t: c.t, tr: 2, key: true, d: c.d }));
+    blocks.sort((a, b) => a.t - b.t || a.tr - b.tr);
+    const cl = [];
+    let cur = null, start = 0;
+    for (const b of blocks) {
+      const t = Math.round(b.t);
+      if (!cur || t - start >= 4000 || (b.tr === 1 && b.key && t - start >= 1000)) { cur = { t, parts: [] }; start = t; cl.push(cur); }
+      const head = new Uint8Array(4), rel = t - start;
+      head[0] = 0x80 | b.tr; head[1] = (rel >> 8) & 255; head[2] = rel & 255; head[3] = b.key ? 0x80 : 0;
+      cur.parts.push(el([0xA3], head, b.d));
+    }
+    const clusters = cl.map(c => el([0x1F, 0x43, 0xB6, 0x75], u([0xE7], c.t, 4), ...c.parts));
+    const cues = pos => el([0x1C, 0x53, 0xBB, 0x6B], ...cl.map((c, i) => el([0xBB], u([0xB3], c.t, 4), el([0xB7], u([0xF7], 1, 1), u([0xF1], pos[i], 4)))));
+    const csize = cues(cl.map(() => 0)).n;
+    const pos = [];
+    let off = info.n + tracks.n + csize;
+    clusters.forEach(c => { pos.push(off); off += c.n; });
+    const seg = el([0x18, 0x53, 0x80, 0x67], info, tracks, cues(pos), ...clusters);
+    return new Blob([...header.p, ...seg.p], { type: 'video/webm' });
+  };
+  return build;
+})();
+
+const fxFFT = n => {
+  const rev = new Uint32Array(n), cs = new Float64Array(n / 2), sn = new Float64Array(n / 2), win = new Float64Array(n), re = new Float64Array(n), im = new Float64Array(n), sm = new Float64Array(n / 2), bits = Math.log2(n);
+  for (let i = 0; i < n; i++) { let r = 0; for (let b = 0; b < bits; b++) r |= ((i >> b) & 1) << (bits - 1 - b); rev[i] = r; win[i] = .42 - .5 * Math.cos(2 * Math.PI * i / n) + .08 * Math.cos(4 * Math.PI * i / n); }
+  for (let i = 0; i < n / 2; i++) { cs[i] = Math.cos(2 * Math.PI * i / n); sn[i] = -Math.sin(2 * Math.PI * i / n); }
+  return (pcm, end, tau, out) => {
+    for (let i = 0; i < n; i++) { const p = end - n + i; re[rev[i]] = p >= 0 && p < pcm.length ? pcm[p] * win[i] : 0; im[rev[i]] = 0; }
+    for (let size = 2; size <= n; size <<= 1) {
+      const half = size >> 1, step = n / size;
+      for (let s = 0; s < n; s += size) for (let k = 0; k < half; k++) {
+        const a = s + k, b = a + half, wr = cs[k * step], wi = sn[k * step], tr = re[b] * wr - im[b] * wi, ti = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+      }
+    }
+    for (let k = 0; k < n / 2; k++) {
+      sm[k] = tau * sm[k] + (1 - tau) * Math.hypot(re[k], im[k]) / n;
+      out[k] = Math.max(0, Math.min(255, Math.floor(255 * (20 * Math.log10(sm[k] || 1e-12) + 100) / 70)));
+    }
+    return out;
+  };
+};
+
+const fxText = t => { const e = document.getElementById('export-btn-text'); if (e) e.innerText = t; };
+const fxCanOffline = () => !!(FX.buf && !isMicRecording && vizCfg.bg !== 'transparent');
+const fxSyncBtn = () => {
+  if (isRecordingVideo || FX.busy) return;
+  fxText(fxCanOffline() && FX.supported ? 'Xuất Video Từ File (Xử Lý Ngay)' : 'Bắt Đầu Quay & Xuất Video');
+};
+const fxSupport = () => FX.sup || (FX.sup = (async () => {
+  try {
+    if (!window.VideoEncoder || !window.AudioEncoder || !window.VideoFrame || !window.AudioData) return null;
+    const a = await AudioEncoder.isConfigSupported({ codec: 'opus', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 });
+    for (const codec of ['vp8', 'vp09.00.10.08']) {
+      const r = await VideoEncoder.isConfigSupported({ codec, width: canvas.width, height: canvas.height, bitrate: 2e6, framerate: FX_FPS });
+      if (r.supported) return { codec, audio: !!a.supported };
+    }
+  } catch (e) {}
+  return null;
+})());
+const fxArea = () => document.getElementById('video-download-area');
+const fxProgress = (p, txt) => {
+  const a = fxArea();
+  a.classList.remove('hidden');
+  if (!document.getElementById('fx-bar')) a.innerHTML = '<div class="w-full space-y-2"><div class="h-2.5 rounded-full bg-purple-100 overflow-hidden"><div id="fx-bar" class="h-full rounded-full" style="width:0;background:linear-gradient(90deg,var(--a1),var(--a2))"></div></div><div id="fx-txt" class="text-[11px] font-black text-slate-600 text-center"></div></div>';
+  document.getElementById('fx-bar').style.width = Math.round(p * 100) + '%';
+  document.getElementById('fx-txt').textContent = txt;
+  fxText(`Đang xử lý ${Math.round(p * 100)}%... (Nhấn để hủy)`);
+};
+const fxDone = (blob, secs) => {
+  if (FX.url) URL.revokeObjectURL(FX.url);
+  FX.url = URL.createObjectURL(blob);
+  const a = fxArea();
+  a.classList.remove('hidden');
+  a.innerHTML = `<a href="${FX.url}" download="BITVIET_Song_Am.webm" class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs transition flex items-center justify-center gap-2 shadow-md"><i class="fa-solid fa-download"></i> Tải Video Thành Phẩm (.webm · ${kb(blob.size)})</a><div class="text-[11px] font-bold text-slate-500 text-center mt-1.5">Đã xử lý trực tiếp từ file trong ${secs} giây, không cần chờ phát. Muốn đổi kiểu sóng, nền hay độ dài thì chỉnh rồi bấm xuất lại.</div>`;
+};
+
+const fxStart = async () => {
+  const my = ++FX.seq, buf = FX.buf, t0 = performance.now(), sup = await fxSupport();
+  if (!buf || !sup) return;
+  const withAudio = document.getElementById('export-audio-toggle').checked && sup.audio, W = canvas.width, H = canvas.height, mode = vizCfg.mode;
+  const dead = () => my !== FX.seq;
+  const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
+  FX.busy = true;
+  fxProgress(0, 'Đang chuẩn bị...');
+  let venc, aenc;
+  try {
+    const dur = buf.duration, vch = [], ach = [];
+    let err = null;
+    if (withAudio) {
+      const len = Math.ceil(dur * 48000), off = new OfflineAudioContext(2, len, 48000), src = off.createBufferSource();
+      src.buffer = buf;
+      src.connect(off.destination);
+      src.start();
+      const ab = await off.startRendering();
+      if (dead()) return;
+      aenc = new AudioEncoder({ output: c => { const d = new Uint8Array(c.byteLength); c.copyTo(d); ach.push({ t: c.timestamp / 1000, d }); }, error: e => { err = e; } });
+      aenc.configure({ codec: 'opus', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 });
+      const c0 = ab.getChannelData(0), c1 = ab.getChannelData(1);
+      for (let o = 0, k = 0; o < len; o += 4800, k++) {
+        const n = Math.min(4800, len - o), data = new Float32Array(n * 2);
+        data.set(c0.subarray(o, o + n), 0);
+        data.set(c1.subarray(o, o + n), n);
+        const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(o * 1e6 / 48000), data });
+        aenc.encode(ad);
+        ad.close();
+        if (k % 40 === 0) { fxProgress(Math.min(.1, o / len * .1), 'Đang xử lý âm thanh...'); await tick(); if (dead()) return; }
+      }
+      await aenc.flush();
+      if (err) throw err;
+    }
+    const sr = buf.sampleRate, n0 = buf.getChannelData(0), pcm = buf.numberOfChannels > 1 ? new Float32Array(n0.length) : n0;
+    if (buf.numberOfChannels > 1) { const chs = Array.from({ length: buf.numberOfChannels }, (_, i) => buf.getChannelData(i)); for (let i = 0; i < pcm.length; i++) { let s = 0; for (const c of chs) s += c[i]; pcm[i] = s / chs.length; } }
+    const N = mode === 'even' ? 2048 : 256, fft = fxFFT(N), raw = new Uint8Array(N / 2), tau = Math.pow(.8, 60 / FX_FPS), st = newEven(), oc = document.createElement('canvas'), og = oc.getContext('2d');
+    oc.width = W;
+    oc.height = H;
+    venc = new VideoEncoder({ output: c => { const d = new Uint8Array(c.byteLength); c.copyTo(d); vch.push({ t: c.timestamp / 1000, key: c.type === 'key', d }); }, error: e => { err = e; } });
+    venc.configure({ codec: sup.codec, width: W, height: H, bitrate: 2e6, framerate: FX_FPS });
+    const frames = Math.ceil(dur * FX_FPS), base = withAudio ? .1 : 0;
+    for (let i = 0; i < frames; i++) {
+      const end = Math.floor(i / FX_FPS * sr);
+      fft(pcm, end, tau, raw);
+      const data = mode === 'even' ? evenSpectrum(raw, sr, N, st, 1 / FX_FPS) : raw;
+      paintVizBg(og, oc);
+      drawVizFrame(data, og, oc);
+      const vf = new VideoFrame(oc, { timestamp: Math.round(i * 1e6 / FX_FPS), duration: Math.round(1e6 / FX_FPS) });
+      venc.encode(vf, { keyFrame: i % 60 === 0 });
+      vf.close();
+      if (err) throw err;
+      if (i % 20 === 0 || venc.encodeQueueSize > 24) {
+        fxProgress(base + (1 - base) * .97 * (i / frames), `Đang dựng hình ${i}/${frames} khung...`);
+        while (venc.encodeQueueSize > 24) await tick();
+        await tick();
+        if (dead()) { venc.close(); return; }
+      }
+    }
+    await venc.flush();
+    if (err) throw err;
+    if (dead()) return;
+    fxProgress(.99, 'Đang đóng gói video...');
+    await tick();
+    const blob = fxMux({ w: W, h: H, dur: frames / FX_FPS, codec: sup.codec === 'vp8' ? 'vp8' : 'vp9', vch, ach });
+    FX.busy = false;
+    fxDone(blob, Math.max(1, Math.round((performance.now() - t0) / 1000)));
+    fxSyncBtn();
+    showToast('Đã xử lý xong video từ file', 'success');
+  } catch (e) {
+    if (!dead()) {
+      FX.busy = false;
+      fxArea().classList.add('hidden');
+      fxSyncBtn();
+      showToast('Không xử lý được video từ file này. Hãy thử quay trực tiếp.', 'error');
+      FX.supported = false;
+      fxSyncBtn();
+    }
+  } finally {
+    try { if (venc && venc.state !== 'closed') venc.close(); } catch (e) {}
+    try { if (aenc && aenc.state !== 'closed') aenc.close(); } catch (e) {}
+  }
+};
+const fxToggle = () => {
+  if (FX.busy) {
+    FX.seq++;
+    FX.busy = false;
+    fxArea().classList.add('hidden');
+    fxSyncBtn();
+    showToast('Đã hủy xử lý video', 'info');
+    return true;
+  }
+  if (isRecordingVideo) return false;
+  if (FX.buf && vizCfg.bg === 'transparent') { showToast('Nền "Chỉ sóng âm" cần quay trực tiếp: hãy phát nhạc rồi bấm quay', 'info'); return false; }
+  if (fxCanOffline() && FX.supported) { fxStart(); return true; }
+  return false;
+};
+const fxLeaveFile = () => { FX.buf = null; FX.seq++; FX.busy = false; fxSyncBtn(); };
+const fxOnFile = async file => {
+  FX.seq++;
+  FX.busy = false;
+  FX.buf = null;
+  fxSyncBtn();
+  let buf;
+  try { buf = await audioCtx.decodeAudioData(await file.arrayBuffer()); } catch (e) { showToast('Không đọc được file âm thanh này', 'error'); return; }
+  if (buf.duration > FX_MAX) {
+    stopAudioPlayback();
+    document.getElementById('audio-file-name').innerText = 'File dài hơn 7 phút, vui lòng chọn file ngắn hơn';
+    showToast('File dài hơn 7 phút. Vui lòng chọn file ngắn hơn.', 'error');
+    return;
+  }
+  FX.buf = buf;
+  const m = Math.floor(buf.duration / 60), s = Math.round(buf.duration % 60);
+  document.getElementById('audio-file-name').innerText = `File: ${file.name} · ${m}:${String(s).padStart(2, '0')}`;
+  FX.supported = !!(await fxSupport());
+  fxSyncBtn();
+  if (fxCanOffline() && FX.supported) fxStart();
+};
+
+const fxPick = f => {
+  if (!f) return;
+  if (!(/^audio\//.test(f.type) || /\.(mp3|m4a|wav|ogg|oga|opus|aac|flac|weba|webm|mp4)$/i.test(f.name))) { showToast('Vui lòng chọn file âm thanh (mp3, m4a, wav...)', 'error'); return; }
+  handleAudioUpload({ target: { files: [f] } });
+};
+(() => {
+  const sec = document.getElementById('sec-audio'), zone = document.getElementById('audio-dropzone');
+  const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  const lit = on => { zone.style.background = on ? '#F3E8FF' : ''; zone.style.borderColor = on ? '#8B5CF6' : ''; zone.style.transform = on ? 'scale(1.015)' : ''; };
+  ['dragenter', 'dragover'].forEach(t => sec.addEventListener(t, e => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; lit(true); }));
+  sec.addEventListener('dragleave', e => { if (!sec.contains(e.relatedTarget)) lit(false); });
+  sec.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); lit(false); fxPick(e.dataTransfer.files[0]); });
+  ['dragover', 'drop'].forEach(t => window.addEventListener(t, e => { if (hasFiles(e) && !sec.contains(e.target)) e.preventDefault(); }));
+  fxSupport().then(r => { FX.supported = !!r; fxSyncBtn(); });
+})();
+</script>
+<script>
 const CVUI = (() => {
   const FONT = '"Be Vietnam Pro", system-ui, sans-serif';
   const dpr = () => Math.min(3, window.devicePixelRatio || 1);
   const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
   const p2 = n => String(n).padStart(2, '0');
+  const dk = () => document.documentElement.classList.contains('dark');
+  const PL = () => (dk() ? { text: '#E2E8F0', acc: '#A78BFA', wk: '#F472B6', dim: '#475569', hi: 'rgba(167,139,250,.24)', sub: '#CBD5E1' } : { text: '#1E293B', acc: '#7C3AED', wk: '#DB2777', dim: '#CBD5E1', hi: 'rgba(139,92,246,.14)', sub: '#475569' });
   const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   const grad = (g, x0, y0, x1, y1, a, b) => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, a); q.addColorStop(1, b); return q; };
   const fitText = (g, t, w) => { if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
@@ -4812,7 +5231,8 @@ const CVUI = (() => {
       body.appendChild(q);
     }
     const cv = document.createElement('canvas');
-    cv.style.cssText = 'width:100%;display:block;touch-action:none;border-radius:20px;background:rgba(255,255,255,.65)';
+    cv.className = 'cv-list';
+    cv.style.cssText = 'width:100%;display:block;touch-action:none;border-radius:20px';
     body.appendChild(cv);
     const H = () => Math.max(RH, Math.min(rows.length * RH, Math.round(innerHeight * (q ? .42 : .55))));
     const layout = () => { cv.style.height = H() + 'px'; draw(); };
@@ -4823,16 +5243,16 @@ const CVUI = (() => {
       const g = cv.getContext('2d');
       g.setTransform(r, 0, 0, r, 0, 0);
       g.clearRect(0, 0, w, h);
-      const maxTop = Math.max(0, rows.length * RH - h);
+      const P = PL(), maxTop = Math.max(0, rows.length * RH - h);
       top = Math.max(0, Math.min(maxTop, top));
       g.textBaseline = 'middle';
       for (let i = Math.floor(top / RH); i < Math.min(rows.length, Math.floor(top / RH) + Math.ceil(h / RH) + 1); i++) {
         const y = i * RH - top, it = rows[i];
-        if (it.group) { g.fillStyle = '#7C3AED'; g.font = `800 11px ${FONT}`; g.fillText(it.label.toUpperCase(), 18, y + RH / 2 + 8); continue; }
+        if (it.group) { g.fillStyle = P.acc; g.font = `800 11px ${FONT}`; g.fillText(it.label.toUpperCase(), 18, y + RH / 2 + 8); continue; }
         const sel = it.idx === cur;
-        if (sel || i === hi) { rr(g, 6, y + 4, w - 12, RH - 8, 16); g.fillStyle = sel ? grad(g, 0, 0, w, 0, '#8B5CF6', '#EC4899') : 'rgba(139,92,246,.14)'; g.fill(); }
+        if (sel || i === hi) { rr(g, 6, y + 4, w - 12, RH - 8, 16); g.fillStyle = sel ? grad(g, 0, 0, w, 0, '#8B5CF6', '#EC4899') : P.hi; g.fill(); }
         g.font = `700 15px ${it.font ? it.font + ', ' : ''}${FONT}`;
-        g.fillStyle = sel ? '#fff' : it.disabled ? '#94A3B8' : '#1E293B';
+        g.fillStyle = sel ? '#fff' : it.disabled ? '#94A3B8' : P.text;
         g.fillText(fitText(g, it.label, w - 72), 20, y + RH / 2 + 1);
         if (sel) { g.strokeStyle = '#fff'; g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(w - 40, y + RH / 2); g.lineTo(w - 34, y + RH / 2 + 6); g.lineTo(w - 24, y + RH / 2 - 6); g.stroke(); }
       }
@@ -4942,29 +5362,29 @@ const CVUI = (() => {
       const w = cv.clientWidth, h = cv.clientHeight, r = dpr();
       if (!w) return;
       cv.width = Math.round(w * r); cv.height = Math.round(h * r);
-      const g = cv.getContext('2d'), cw = w / 7;
+      const g = cv.getContext('2d'), cw = w / 7, P = PL();
       g.setTransform(r, 0, 0, r, 0, 0);
       g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.strokeStyle = '#7C3AED'; g.lineWidth = 2.4; g.lineCap = g.lineJoin = 'round';
+      g.strokeStyle = P.acc; g.lineWidth = 2.4; g.lineCap = g.lineJoin = 'round';
       const ar = (x, dir, dbl) => { g.beginPath(); for (let k = 0; k < (dbl ? 2 : 1); k++) { const o = k * 7 * dir; g.moveTo(x - 4 * dir + o, HD / 2 - 7); g.lineTo(x + 3 * dir + o, HD / 2); g.lineTo(x - 4 * dir + o, HD / 2 + 7); } g.stroke(); };
       ar(w * .05, -1, true); ar(w * .17, -1, false); ar(w * .83, 1, false); ar(w * .93 - 7, 1, true);
-      g.fillStyle = '#1E293B'; g.font = `800 16px ${FONT}`;
+      g.fillStyle = P.text; g.font = `800 16px ${FONT}`;
       g.fillText(`Tháng ${vm + 1}, ${vy}`, w / 2, HD / 2);
       g.font = `800 11px ${FONT}`;
-      ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach((t, i) => { g.fillStyle = i > 4 ? '#EC4899' : '#7C3AED'; g.fillText(t, cw * i + cw / 2, HD + WD / 2); });
+      ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach((t, i) => { g.fillStyle = i > 4 ? P.wk : P.acc; g.fillText(t, cw * i + cw / 2, HD + WD / 2); });
       const off = (new Date(vy, vm, 1).getDay() + 6) % 7, dim = new Date(vy, vm + 1, 0).getDate(), pd = new Date(vy, vm, 0).getDate();
       for (let c = 0; c < 42; c++) {
         const cx = cw * (c % 7) + cw / 2, cy = HD + WD + RW * Math.floor(c / 7) + RW / 2, n = c - off + 1, cur = n >= 1 && n <= dim, sel = has && cur && vy === y && vm === m - 1 && n === d;
         const isToday = cur && vy === now.getFullYear() && vm === now.getMonth() && n === now.getDate();
         if (sel) { g.beginPath(); g.arc(cx, cy, 18, 0, 7); g.fillStyle = grad(g, cx - 18, cy - 18, cx + 18, cy + 18, '#8B5CF6', '#EC4899'); g.fill(); } else if (isToday) { g.beginPath(); g.arc(cx, cy, 17, 0, 7); g.strokeStyle = '#8B5CF6'; g.lineWidth = 2; g.stroke(); }
         g.font = `700 14px ${FONT}`;
-        g.fillStyle = sel ? '#fff' : cur ? (c % 7 > 4 ? '#DB2777' : '#1E293B') : '#CBD5E1';
+        g.fillStyle = sel ? '#fff' : cur ? (c % 7 > 4 ? P.wk : P.text) : P.dim;
         g.fillText(cur ? n : n < 1 ? pd + n : n - dim, cx, cy + 1);
       }
       if (dt) {
         const ty = HD + WD + RW * 6 + TM / 2, cx = [w * .16, w * .36, w * .64, w * .84];
-        [[0, -1], [1, 1], [2, -1], [3, 1]].forEach(([k, s]) => { g.beginPath(); g.arc(cx[k], ty, 17, 0, 7); g.fillStyle = 'rgba(139,92,246,.15)'; g.fill(); g.strokeStyle = '#7C3AED'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(cx[k] - 6, ty); g.lineTo(cx[k] + 6, ty); if (s > 0) { g.moveTo(cx[k], ty - 6); g.lineTo(cx[k], ty + 6); } g.stroke(); });
-        g.fillStyle = '#1E293B'; g.font = `800 26px ${FONT}`;
+        [[0, -1], [1, 1], [2, -1], [3, 1]].forEach(([k, s]) => { g.beginPath(); g.arc(cx[k], ty, 17, 0, 7); g.fillStyle = 'rgba(139,92,246,.15)'; g.fill(); g.strokeStyle = P.acc; g.lineWidth = 2.4; g.beginPath(); g.moveTo(cx[k] - 6, ty); g.lineTo(cx[k] + 6, ty); if (s > 0) { g.moveTo(cx[k], ty - 6); g.lineTo(cx[k], ty + 6); } g.stroke(); });
+        g.fillStyle = P.text; g.font = `800 26px ${FONT}`;
         g.fillText(p2(H), (cx[0] + cx[1]) / 2, ty + 1); g.fillText(':', w / 2, ty); g.fillText(p2(M), (cx[2] + cx[3]) / 2, ty + 1);
       }
     };
@@ -5058,8 +5478,8 @@ const CVUI = (() => {
     a.removeAttribute('controls');
     a.style.display = 'none';
     const cv = document.createElement('canvas');
-    cv.className = 'w-full';
-    cv.style.cssText = 'height:48px;display:block;touch-action:none;border-radius:9999px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);cursor:pointer';
+    cv.className = 'w-full cv-audio';
+    cv.style.cssText = 'height:48px;display:block;touch-action:none;border-radius:9999px;cursor:pointer';
     a.after(cv);
     const fmt = t => (isFinite(t) ? Math.floor(t / 60) + ':' + p2(Math.floor(t % 60)) : '0:00');
     let raf = 0, seeking = false;
@@ -5073,7 +5493,7 @@ const CVUI = (() => {
       g.beginPath(); g.arc(25, 24, 17, 0, 7); g.fillStyle = has ? grad(g, 8, 8, 42, 42, '#8B5CF6', '#EC4899') : '#CBD5E1'; g.fill();
       g.fillStyle = '#fff';
       if (a.paused) { g.beginPath(); g.moveTo(21, 16); g.lineTo(21, 32); g.lineTo(34, 24); g.closePath(); g.fill(); } else { rr(g, 19, 16, 5, 16, 2); g.fill(); rr(g, 27, 16, 5, 16, 2); g.fill(); }
-      g.font = `700 12px ${FONT}`; g.textBaseline = 'middle'; g.textAlign = 'right'; g.fillStyle = '#475569';
+      g.font = `700 12px ${FONT}`; g.textBaseline = 'middle'; g.textAlign = 'right'; g.fillStyle = PL().sub;
       const tt = `${fmt(a.currentTime)} / ${fmt(dur)}`, tw = g.measureText(tt).width;
       g.fillText(tt, w - 16, 25);
       const x0 = 56, x1 = w - 16 - tw - 12;
@@ -5095,6 +5515,7 @@ const CVUI = (() => {
     cv.onpointermove = e => { if (seeking) seek(e); };
     cv.onpointerup = cv.onpointercancel = () => { seeking = false; };
     new ResizeObserver(draw).observe(cv);
+    window.addEventListener('themechange', draw);
     draw();
   };
 
@@ -5122,7 +5543,7 @@ const CVUI = (() => {
     const mk = (n, fn) => { const c = document.createElement('canvas'); c.width = c.height = n; fn(c.getContext('2d'), n); return `url(${c.toDataURL()})`; };
     const box = (g, n, on) => {
       g.lineWidth = n * .07; g.beginPath(); g.roundRect(n * .06, n * .06, n * .88, n * .88, n * .26);
-      if (on) { const q = g.createLinearGradient(0, 0, n, n); q.addColorStop(0, '#8B5CF6'); q.addColorStop(1, '#EC4899'); g.fillStyle = q; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = n * .12; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(n * .27, n * .53); g.lineTo(n * .43, n * .69); g.lineTo(n * .74, n * .33); g.stroke(); } else { g.fillStyle = 'rgba(255,255,255,.9)'; g.fill(); g.strokeStyle = '#A78BFA'; g.stroke(); }
+      if (on) { const q = g.createLinearGradient(0, 0, n, n); q.addColorStop(0, '#8B5CF6'); q.addColorStop(1, '#EC4899'); g.fillStyle = q; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = n * .12; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(n * .27, n * .53); g.lineTo(n * .43, n * .69); g.lineTo(n * .74, n * .33); g.stroke(); } else { g.fillStyle = dk() ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.9)'; g.fill(); g.strokeStyle = dk() ? '#8B5CF6' : '#A78BFA'; g.stroke(); }
     };
     const root = document.documentElement.style;
     root.setProperty('--cv-cb-off', mk(64, (g, n) => box(g, n, false)));
@@ -5142,6 +5563,7 @@ const CVUI = (() => {
     hook(HTMLSelectElement.prototype, 'selectedIndex');
     hook(HTMLInputElement.prototype, 'value');
     assets();
+    window.addEventListener('themechange', assets);
     scan(document.body);
     new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && scan(n)))).observe(document.body, { childList: true, subtree: true });
     document.addEventListener('click', e => {
@@ -5159,36 +5581,139 @@ CVUI.boot();
 (() => {
   const de = document.documentElement;
   const req = de.requestFullscreen || de.webkitRequestFullscreen;
+  const leave = document.exitFullscreen || document.webkitExitFullscreen;
   const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820);
   const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone;
-  if (!mobile || standalone) return;
-  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-  const gate = document.createElement('div');
-  gate.id = 'fs-gate';
-  gate.setAttribute('role', 'dialog');
-  gate.setAttribute('aria-modal', 'true');
-  gate.innerHTML = `<div class="glass-card p-6 text-center space-y-3 w-full" style="max-width:20rem"><div class="text-5xl">✨</div><h2 class="text-xl font-black text-slate-800">Toàn màn hình</h2><p id="fs-msg" class="text-xs font-bold text-slate-500"></p><button id="fs-go" class="btn pri w-full !py-3"></button><button id="fs-skip" class="hidden text-[11px] font-bold text-slate-400 underline">Bỏ qua lần này</button></div>`;
-  document.body.appendChild(gate);
-  const msg = document.getElementById('fs-msg'), go = document.getElementById('fs-go'), skip = document.getElementById('fs-skip');
-  let skipped = false;
-  const sync = () => { gate.style.display = isFull() || skipped ? 'none' : 'flex'; };
-  if (req) {
-    msg.textContent = 'BITVIET Studio chạy toàn màn hình trên điện thoại để dùng thoải mái nhất. Chạm nút bên dưới để bắt đầu.';
-    go.textContent = 'Chạm để vào toàn màn hình';
-    const enter = () => {
-      const p = req.call(de, { navigationUI: 'hide' });
-      if (p && p.catch) p.catch(() => { skip.classList.remove('hidden'); msg.textContent = 'Trình duyệt chưa cho bật toàn màn hình. Hãy thử lại hoặc bỏ qua.'; });
-    };
-    go.onclick = enter;
-    skip.onclick = () => { skipped = true; sync(); };
-    document.addEventListener('fullscreenchange', sync);
-    document.addEventListener('webkitfullscreenchange', sync);
-  } else {
-    msg.textContent = 'Trên iPhone: nhấn nút Chia sẻ của Safari, chọn "Thêm vào Màn hình chính" rồi mở BITVIET Studio từ biểu tượng để dùng toàn màn hình.';
-    go.textContent = 'Đã hiểu';
-    go.onclick = () => { skipped = true; sync(); };
+  const apiFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const isFull = () => apiFull() || (!mobile && screen.height > 600 && innerHeight >= screen.height - 2 && innerWidth >= screen.width - 2);
+  let pref = LS.g('bv_fs', mobile ? 'on' : 'off'), skipped = false;
+  const save = v => { pref = v; LS.s('bv_fs', v); };
+
+  const btn = document.createElement('button');
+  btn.id = 'fs-toggle';
+  btn.type = 'button';
+  btn.className = 'btn !px-3.5 text-base';
+  btn.title = 'Bật / tắt toàn màn hình';
+  btn.setAttribute('aria-label', 'Bật hoặc tắt chế độ toàn màn hình');
+  btn.innerHTML = '<i class="fa-solid fa-expand"></i>';
+  const sound = document.getElementById('sound-btn');
+  sound.parentNode.insertBefore(btn, sound);
+
+  let gate = null, msg, go, off, skip;
+  if (mobile && !standalone) {
+    gate = document.createElement('div');
+    gate.id = 'fs-gate';
+    gate.setAttribute('role', 'dialog');
+    gate.setAttribute('aria-modal', 'true');
+    gate.innerHTML = '<div class="glass-card p-6 text-center space-y-3 w-full" style="max-width:20rem"><div class="text-5xl">✨</div><h2 class="text-xl font-black text-slate-800">Toàn màn hình</h2><p id="fs-msg" class="text-xs font-bold text-slate-500"></p><button id="fs-go" class="btn pri w-full !py-3"></button><button id="fs-off" class="btn w-full">Không dùng toàn màn hình</button><button id="fs-skip" class="hidden text-[11px] font-bold text-slate-400 underline">Bỏ qua lần này</button></div>';
+    document.body.appendChild(gate);
+    msg = gate.querySelector('#fs-msg');
+    go = gate.querySelector('#fs-go');
+    off = gate.querySelector('#fs-off');
+    skip = gate.querySelector('#fs-skip');
   }
+
+  const enter = () => {
+    const p = req.call(de, { navigationUI: 'hide' });
+    if (p && p.catch) p.catch(() => {
+      if (skip) { skip.classList.remove('hidden'); msg.textContent = 'Trình duyệt chưa cho bật toàn màn hình. Hãy thử lại hoặc bỏ qua.'; }
+      else showToast('Trình duyệt chưa cho bật toàn màn hình', 'error');
+    });
+  };
+  const sync = () => {
+    const f = isFull();
+    btn.innerHTML = `<i class="fa-solid ${f ? 'fa-compress' : 'fa-expand'}"></i>`;
+    btn.setAttribute('aria-pressed', f ? 'true' : 'false');
+    if (gate) gate.style.display = f || skipped || pref !== 'on' ? 'none' : 'flex';
+  };
+
+  btn.onclick = () => {
+    if (!req) { showToast('Trình duyệt này không hỗ trợ toàn màn hình. Trên iPhone hãy dùng Chia sẻ rồi Thêm vào Màn hình chính.', 'info'); return; }
+    if (apiFull()) { save('off'); leave.call(document); } else if (isFull()) showToast('Đang ở toàn màn hình (F11). Nhấn F11 để thoát.', 'info');
+    else { save('on'); skipped = false; enter(); }
+    sync();
+  };
+
+  if (gate) {
+    if (req) {
+      msg.textContent = 'BITVIET Studio chạy toàn màn hình trên điện thoại để dùng thoải mái nhất. Chạm nút bên dưới để bắt đầu.';
+      go.textContent = 'Chạm để vào toàn màn hình';
+      go.onclick = enter;
+    } else {
+      msg.textContent = 'Trên iPhone: nhấn nút Chia sẻ của Safari, chọn "Thêm vào Màn hình chính" rồi mở BITVIET Studio từ biểu tượng để dùng toàn màn hình.';
+      go.textContent = 'Đã hiểu';
+      go.onclick = () => { skipped = true; sync(); };
+    }
+    off.onclick = () => { save('off'); sync(); };
+    skip.onclick = () => { skipped = true; sync(); };
+  }
+  ['fullscreenchange', 'webkitfullscreenchange', 'resize'].forEach(t => document.addEventListener(t, sync));
+  window.addEventListener('resize', sync);
   sync();
+})();
+
+(() => {
+  const KEY = 'bv_theme', DEF = { mode: 'auto', from: '16:00', to: '07:00' };
+  const okT = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+  const load = () => {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return { mode: ['auto', 'light', 'dark'].includes(o.mode) ? o.mode : DEF.mode, from: okT(o.from) ? o.from : DEF.from, to: okT(o.to) ? o.to : DEF.to };
+    } catch (e) { return Object.assign({}, DEF); }
+  };
+  let cfg = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+  const mins = s => { const p = s.split(':'); return +p[0] * 60 + +p[1]; };
+  const byClock = d => { const n = d.getHours() * 60 + d.getMinutes(), a = mins(cfg.from), b = mins(cfg.to); return a === b ? false : a < b ? n >= a && n < b : n >= a || n < b; };
+  const isDark = () => cfg.mode === 'dark' || (cfg.mode === 'auto' && byClock(new Date()));
+  const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]'), metaLight = meta ? meta.getAttribute('content') : '#F3E8FF';
+  const $t = id => document.getElementById(id);
+
+  const btn = document.createElement('button');
+  btn.id = 'theme-toggle';
+  btn.type = 'button';
+  btn.className = 'btn !px-3.5 text-base';
+  btn.setAttribute('aria-label', 'Tùy chỉnh chế độ sáng tối');
+  btn.textContent = '☀️';
+  const anchor = $t('fs-toggle') || $t('sound-btn');
+  anchor.parentNode.insertBefore(btn, anchor);
+
+  const paintUI = d => {
+    btn.textContent = d ? '🌙' : '☀️';
+    btn.title = `Giao diện: ${cfg.mode === 'auto' ? 'tự động' : cfg.mode === 'dark' ? 'luôn tối' : 'luôn sáng'} (đang ${d ? 'tối' : 'sáng'})`;
+    [...$t('th-modes').children].forEach(b => b.classList.toggle('on', b.dataset.m === cfg.mode));
+    $t('th-sched').classList.toggle('opacity-50', cfg.mode !== 'auto');
+    $t('th-sched').classList.toggle('pointer-events-none', cfg.mode !== 'auto');
+    $t('th-auto-sub').textContent = `Tối từ ${cfg.from}, sáng lại lúc ${cfg.to} mỗi ngày`;
+    $t('th-state').textContent = `Hiện đang ở chế độ ${d ? 'tối' : 'sáng'}${cfg.mode === 'auto' ? ' (theo lịch)' : ''}.`;
+    $t('th-fh').value = cfg.from.slice(0, 2);
+    $t('th-fm').value = cfg.from.slice(3);
+    $t('th-th').value = cfg.to.slice(0, 2);
+    $t('th-tm').value = cfg.to.slice(3);
+  };
+  const apply = () => {
+    const d = isDark(), was = root.classList.contains('dark');
+    root.classList.toggle('dark', d);
+    if (meta) meta.setAttribute('content', d ? '#0B0A1A' : metaLight);
+    paintUI(d);
+    if (d !== was) window.dispatchEvent(new Event('themechange'));
+  };
+  const open = () => { $t('theme-modal').classList.add('open'); apply(); };
+  const close = () => $t('theme-modal').classList.remove('open');
+
+  btn.onclick = open;
+  $t('th-x').onclick = close;
+  $t('th-done').onclick = close;
+  $t('theme-modal').addEventListener('click', e => { if (e.target === $t('theme-modal')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $t('theme-modal').classList.contains('open')) close(); });
+  $t('th-modes').onclick = e => { const b = e.target.closest('button[data-m]'); if (!b) return; cfg.mode = b.dataset.m; save(); apply(); };
+  const sched = () => { cfg.from = `${$t('th-fh').value}:${$t('th-fm').value}`; cfg.to = `${$t('th-th').value}:${$t('th-tm').value}`; if (!okT(cfg.from)) cfg.from = DEF.from; if (!okT(cfg.to)) cfg.to = DEF.to; save(); apply(); };
+  ['th-fh', 'th-fm', 'th-th', 'th-tm'].forEach(id => $t(id).addEventListener('change', sched));
+  $t('th-reset').onclick = () => { cfg = Object.assign({}, DEF); save(); apply(); };
+  setInterval(apply, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) apply(); });
+  window.addEventListener('focus', apply);
+  apply();
 })();
 </script>
 </body>
