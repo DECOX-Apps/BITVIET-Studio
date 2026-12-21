@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>(function(){try{var c=JSON.parse(localStorage.getItem('bv_theme')||'{}'),f=/^\d\d:\d\d$/.test(c.from)?c.from:'16:00',t=/^\d\d:\d\d$/.test(c.to)?c.to:'07:00',d=new Date(),n=d.getHours()*60+d.getMinutes(),a=+f.slice(0,2)*60+ +f.slice(3),b=+t.slice(0,2)*60+ +t.slice(3),m=c.mode==='light'||c.mode==='dark'?c.mode:'auto';if(m==='dark'||(m==='auto'&&a!==b&&(a<b?n>=a&&n<b:n>=a||n<b)))document.documentElement.classList.add('dark')}catch(e){}})()</script>
+  <script>(function(){try{var p=localStorage.getItem('bv_fx'),r=matchMedia('(prefers-reduced-motion: reduce)').matches,w=(navigator.hardwareConcurrency||4)<=2||(navigator.deviceMemory||4)<=2;if(p==='on'||(p!=='off'&&!r&&!w))document.documentElement.classList.add('fx')}catch(e){}})()</script>
   <title>BITVIET Studio</title>
   <meta name="theme-color" content="#F3E8FF">
   <meta name="color-scheme" content="light">
@@ -219,6 +220,60 @@ html.dark .focus\:ring-rose-100:focus{--tw-ring-color:rgba(253,164,175,.3)}
 html.dark .from-purple-50,html.dark .from-blue-50,html.dark .from-rose-50{--tw-gradient-from:rgba(139,92,246,.14);--tw-gradient-to:rgba(139,92,246,0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
 html.dark .via-pink-50{--tw-gradient-stops:var(--tw-gradient-from),rgba(236,72,153,.1),var(--tw-gradient-to,rgba(236,72,153,0))}
 html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.dark .to-indigo-50\/60,html.dark .to-red-50\/60{--tw-gradient-to:rgba(236,72,153,.1)}
+@keyframes fxSec{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxRise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fxPop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes fxSheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fxFade{from{opacity:0}to{opacity:1}}
+@keyframes fxFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
+@keyframes fxShine{0%{background-position:0 0}12%{background-position:100% 0}100%{background-position:100% 0}}
+@keyframes fxIcon{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:none}}
+@keyframes fxRip{to{transform:scale(1);opacity:0}}
+@keyframes fxTwinkle{0%{opacity:.2}100%{opacity:.9}}
+@keyframes fxShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes fxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+html.fx section[id^="sec-"]:not(.hidden){animation:fxSec .42s cubic-bezier(.2,.8,.2,1)}
+html.fx #more-view:not(.hidden),html.fx #more-home:not(.hidden){animation:fxSec .36s cubic-bezier(.2,.8,.2,1)}
+html.fx .more-card,html.fx .kl-card,html.fx #sfx-grid-container>div{animation:fxRise .46s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
+html.fx .more-card:nth-child(1),html.fx .kl-card:nth-child(1),html.fx #sfx-grid-container>div:nth-child(1){animation-delay:0.000s}
+html.fx .more-card:nth-child(2),html.fx .kl-card:nth-child(2),html.fx #sfx-grid-container>div:nth-child(2){animation-delay:0.035s}
+html.fx .more-card:nth-child(3),html.fx .kl-card:nth-child(3),html.fx #sfx-grid-container>div:nth-child(3){animation-delay:0.070s}
+html.fx .more-card:nth-child(4),html.fx .kl-card:nth-child(4),html.fx #sfx-grid-container>div:nth-child(4){animation-delay:0.105s}
+html.fx .more-card:nth-child(5),html.fx .kl-card:nth-child(5),html.fx #sfx-grid-container>div:nth-child(5){animation-delay:0.140s}
+html.fx .more-card:nth-child(6),html.fx .kl-card:nth-child(6),html.fx #sfx-grid-container>div:nth-child(6){animation-delay:0.175s}
+html.fx .more-card:nth-child(7),html.fx .kl-card:nth-child(7),html.fx #sfx-grid-container>div:nth-child(7){animation-delay:0.210s}
+html.fx .more-card:nth-child(8),html.fx .kl-card:nth-child(8),html.fx #sfx-grid-container>div:nth-child(8){animation-delay:0.245s}
+html.fx .more-card:nth-child(9),html.fx .kl-card:nth-child(9),html.fx #sfx-grid-container>div:nth-child(9){animation-delay:0.280s}
+html.fx .more-card:nth-child(10),html.fx .kl-card:nth-child(10),html.fx #sfx-grid-container>div:nth-child(10){animation-delay:0.315s}
+html.fx .more-card:nth-child(11),html.fx .kl-card:nth-child(11),html.fx #sfx-grid-container>div:nth-child(11){animation-delay:0.350s}
+html.fx .more-card:nth-child(12),html.fx .kl-card:nth-child(12),html.fx #sfx-grid-container>div:nth-child(12){animation-delay:0.385s}
+html.fx .more-card:nth-child(13),html.fx .kl-card:nth-child(13),html.fx #sfx-grid-container>div:nth-child(13){animation-delay:0.420s}
+html.fx .more-card:nth-child(14),html.fx .kl-card:nth-child(14),html.fx #sfx-grid-container>div:nth-child(14){animation-delay:0.455s}
+html.fx .more-card,html.fx .kl-card{position:relative;overflow:hidden}
+html.fx .more-card::after,html.fx .kl-card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.3),transparent 70%)}
+@media(hover:hover) and (pointer:fine){html.fx .more-card:hover,html.fx .kl-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -14px rgba(109,40,217,.5)}html.fx #sfx-grid-container>div:hover{transform:translateY(-3px);box-shadow:0 12px 26px -14px rgba(109,40,217,.45)}html.fx .btn:hover{transform:translateY(-1px)}html.fx .more-card:hover::after,html.fx .kl-card:hover::after{opacity:1}}
+html.fx .btn,html.fx .chip,html.fx .pill-tab{position:relative;overflow:hidden}
+.fx-rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(139,92,246,.3);transform:scale(0);animation:fxRip .6s ease-out forwards}
+html.dark .fx-rip{background:rgba(196,181,253,.32)}
+html .btn.pri .fx-rip,html .chip.on .fx-rip,html .pill-tab-active .fx-rip{background:rgba(255,255,255,.45)}
+html.fx .mdl.open{animation:fxFade .22s ease}
+html.fx .mdl.open>*{animation:fxPop .34s cubic-bezier(.2,1.1,.4,1)}
+html.fx #cv-sheet.open{animation:fxFade .2s ease}
+html.fx #cv-sheet.open #cv-panel{animation:fxSheet .34s cubic-bezier(.2,.9,.3,1)}
+html.fx #fs-gate>*{animation:fxPop .45s cubic-bezier(.2,1.1,.4,1)}
+html.fx header .w-11.h-11{animation:fxFloat 5s ease-in-out infinite}
+html.fx header h1{background-size:220% 100%;animation:fxShine 10s ease-in-out infinite alternate}
+html.fx .pill-tab-active>span:first-child{display:inline-block;animation:fxIcon .5s cubic-bezier(.3,1.5,.5,1)}
+html.fx .blobs::before,html.fx .blobs::after{content:'';position:absolute;inset:0;pointer-events:none}
+html.fx:not(.dark) .blobs::after{background-image:radial-gradient(16px 16px at 44% 22%,rgba(255,255,255,.8),transparent 72%),radial-gradient(7px 7px at 9% 12%,rgba(255,255,255,.55),transparent 72%),radial-gradient(9px 9px at 77% 10%,rgba(255,255,255,.7),transparent 72%),radial-gradient(16px 16px at 14% 58%,rgba(255,255,255,.7),transparent 72%),radial-gradient(16px 16px at 33% 14%,rgba(255,255,255,.7),transparent 72%),radial-gradient(9px 9px at 75% 18%,rgba(255,255,255,.8),transparent 72%),radial-gradient(7px 7px at 83% 77%,rgba(255,255,255,.8),transparent 72%),radial-gradient(7px 7px at 77% 53%,rgba(255,255,255,.7),transparent 72%),radial-gradient(9px 9px at 8% 74%,rgba(255,255,255,.55),transparent 72%);animation:fxBob 10s ease-in-out infinite}
+html.fx.dark .blobs::after{background-image:radial-gradient(1.1px 1.1px at 56% 21%,#E9D5FF 50%,transparent 52%),radial-gradient(1.4px 1.4px at 74% 90%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 77% 76%,#E9D5FF 50%,transparent 52%),radial-gradient(1.1px 1.1px at 15% 73%,#fff 50%,transparent 52%),radial-gradient(2.2px 2.2px at 82% 29%,#BFDBFE 50%,transparent 52%),radial-gradient(2.2px 2.2px at 43% 62%,#E9D5FF 50%,transparent 52%),radial-gradient(1.4px 1.4px at 41% 34%,#fff 50%,transparent 52%),radial-gradient(1.8px 1.8px at 13% 76%,#BFDBFE 50%,transparent 52%),radial-gradient(2.2px 2.2px at 46% 96%,#E9D5FF 50%,transparent 52%),radial-gradient(1.1px 1.1px at 80% 12%,#BFDBFE 50%,transparent 52%),radial-gradient(1.4px 1.4px at 24% 46%,#BFDBFE 50%,transparent 52%),radial-gradient(1.1px 1.1px at 56% 8%,#E9D5FF 50%,transparent 52%),radial-gradient(1.8px 1.8px at 46% 91%,#BFDBFE 50%,transparent 52%),radial-gradient(1.1px 1.1px at 77% 61%,#fff 50%,transparent 52%),radial-gradient(1.1px 1.1px at 37% 63%,#fff 50%,transparent 52%),radial-gradient(1.8px 1.8px at 96% 92%,#BFDBFE 50%,transparent 52%),radial-gradient(2.2px 2.2px at 39% 94%,#E9D5FF 50%,transparent 52%),radial-gradient(1.8px 1.8px at 5% 62%,#fff 50%,transparent 52%);animation:fxTwinkle 4.5s ease-in-out infinite alternate}
+html.fx.dark .blobs::before{background-image:radial-gradient(2.2px 2.2px at 81% 17%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 30% 39%,#fff 50%,transparent 52%),radial-gradient(2.2px 2.2px at 53% 53%,#fff 50%,transparent 52%),radial-gradient(2.2px 2.2px at 24% 60%,#E9D5FF 50%,transparent 52%),radial-gradient(1.8px 1.8px at 20% 58%,#BFDBFE 50%,transparent 52%),radial-gradient(2.2px 2.2px at 48% 90%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 22% 13%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 32% 87%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 65% 78%,#E9D5FF 50%,transparent 52%),radial-gradient(1.4px 1.4px at 39% 3%,#BFDBFE 50%,transparent 52%),radial-gradient(1.8px 1.8px at 71% 50%,#fff 50%,transparent 52%),radial-gradient(1.1px 1.1px at 91% 68%,#BFDBFE 50%,transparent 52%),radial-gradient(2.2px 2.2px at 90% 74%,#BFDBFE 50%,transparent 52%),radial-gradient(1.1px 1.1px at 54% 53%,#BFDBFE 50%,transparent 52%);animation:fxTwinkle 7s ease-in-out 1.3s infinite alternate}
+.kl-skel{border-radius:16px;background:linear-gradient(100deg,rgba(255,255,255,.35) 30%,rgba(255,255,255,.8) 50%,rgba(255,255,255,.35) 70%);background-size:200% 100%;animation:fxShimmer 1.4s linear infinite}
+html.dark .kl-skel{background:linear-gradient(100deg,rgba(255,255,255,.05) 30%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.05) 70%);background-size:200% 100%}
+html:not(.fx) .kl-skel{animation:none}
+html.fx::view-transition-old(root),html.fx::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.fx::view-transition-new(root){z-index:2}
+html.fx-fade,html.fx-fade *,html.fx-fade *::before,html.fx-fade *::after{transition:background-color .4s,color .4s,border-color .4s,box-shadow .4s!important}
 .viz-checker{background-color:#fff!important;background-image:linear-gradient(45deg,#CBD5E1 25%,transparent 25%,transparent 75%,#CBD5E1 75%),linear-gradient(45deg,#CBD5E1 25%,transparent 25%,transparent 75%,#CBD5E1 75%)!important;background-size:20px 20px!important;background-position:0 0,10px 10px!important}
 @media(max-width:639px){#font-modal{align-items:flex-end}}
 .fm-i{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:12px;font-weight:800;font-size:13px;color:#4C1D95;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8)}
@@ -882,8 +937,8 @@ html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.d
     </div>
   </div>
   <div id="theme-modal" class="mdl">
-    <div class="glass-card w-full p-5 space-y-4" style="max-width:26rem;max-height:94vh;overflow:auto" role="dialog" aria-modal="true" aria-label="Chế độ sáng tối">
-      <div class="flex items-center justify-between gap-3"><h3 class="text-lg font-black text-slate-800">🌙 Chế độ sáng / tối</h3><button type="button" class="btn !px-3" id="th-x" aria-label="Đóng">✕</button></div>
+    <div class="glass-card w-full p-5 space-y-4" style="max-width:26rem;max-height:94vh;overflow:auto" role="dialog" aria-modal="true" aria-label="Giao diện">
+      <div class="flex items-center justify-between gap-3"><h3 class="text-lg font-black text-slate-800">🎨 Giao diện</h3><button type="button" class="btn !px-3" id="th-x" aria-label="Đóng">✕</button></div>
       <div id="th-modes" class="grid grid-cols-1 gap-2">
         <button type="button" class="chip !rounded-2xl !py-3 text-left" data-m="auto"><b class="block text-xs">⏰ Tự động theo giờ</b><span id="th-auto-sub" class="block text-[10px] font-bold opacity-80"></span></button>
         <button type="button" class="chip !rounded-2xl !py-3 text-left" data-m="light"><b class="block text-xs">☀️ Luôn sáng</b></button>
@@ -893,6 +948,7 @@ html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.d
         <div><div class="lbl">🌙 Bật chế độ tối lúc</div><div class="grid grid-cols-2 gap-2"><select id="th-fh" class="inp" aria-label="Giờ bật chế độ tối"><option value="00">00 giờ</option><option value="01">01 giờ</option><option value="02">02 giờ</option><option value="03">03 giờ</option><option value="04">04 giờ</option><option value="05">05 giờ</option><option value="06">06 giờ</option><option value="07">07 giờ</option><option value="08">08 giờ</option><option value="09">09 giờ</option><option value="10">10 giờ</option><option value="11">11 giờ</option><option value="12">12 giờ</option><option value="13">13 giờ</option><option value="14">14 giờ</option><option value="15">15 giờ</option><option value="16">16 giờ</option><option value="17">17 giờ</option><option value="18">18 giờ</option><option value="19">19 giờ</option><option value="20">20 giờ</option><option value="21">21 giờ</option><option value="22">22 giờ</option><option value="23">23 giờ</option></select><select id="th-fm" class="inp" aria-label="Phút bật chế độ tối"><option value="00">00 phút</option><option value="05">05 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="20">20 phút</option><option value="25">25 phút</option><option value="30">30 phút</option><option value="35">35 phút</option><option value="40">40 phút</option><option value="45">45 phút</option><option value="50">50 phút</option><option value="55">55 phút</option></select></div></div>
         <div><div class="lbl">☀️ Tắt chế độ tối (về sáng) lúc</div><div class="grid grid-cols-2 gap-2"><select id="th-th" class="inp" aria-label="Giờ tắt chế độ tối"><option value="00">00 giờ</option><option value="01">01 giờ</option><option value="02">02 giờ</option><option value="03">03 giờ</option><option value="04">04 giờ</option><option value="05">05 giờ</option><option value="06">06 giờ</option><option value="07">07 giờ</option><option value="08">08 giờ</option><option value="09">09 giờ</option><option value="10">10 giờ</option><option value="11">11 giờ</option><option value="12">12 giờ</option><option value="13">13 giờ</option><option value="14">14 giờ</option><option value="15">15 giờ</option><option value="16">16 giờ</option><option value="17">17 giờ</option><option value="18">18 giờ</option><option value="19">19 giờ</option><option value="20">20 giờ</option><option value="21">21 giờ</option><option value="22">22 giờ</option><option value="23">23 giờ</option></select><select id="th-tm" class="inp" aria-label="Phút tắt chế độ tối"><option value="00">00 phút</option><option value="05">05 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="20">20 phút</option><option value="25">25 phút</option><option value="30">30 phút</option><option value="35">35 phút</option><option value="40">40 phút</option><option value="45">45 phút</option><option value="50">50 phút</option><option value="55">55 phút</option></select></div></div>
       </div>
+      <label class="flex items-center justify-between gap-3 rounded-2xl bg-white/50 border border-white/80 p-3 cursor-pointer"><span><b class="block text-xs text-slate-800">✨ Hiệu ứng động</b><span id="fx-sub" class="block text-[10px] font-bold text-slate-500">Chuyển cảnh, gợn sóng khi bấm, ánh sáng theo con trỏ, pháo hoa nhỏ khi thành công.</span></span><input type="checkbox" id="fx-sw" class="sw" aria-label="Bật hiệu ứng động"></label>
       <p id="th-state" class="text-[11px] font-bold text-slate-500"></p>
       <div class="flex gap-2"><button type="button" class="btn flex-1" id="th-reset">Mặc định 16:00 - 07:00</button><button type="button" class="btn pri flex-1" id="th-done">Xong</button></div>
     </div>
@@ -933,6 +989,17 @@ html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.d
           <button id="viz-mode-even" class="chip !rounded-2xl !py-2.5 text-left" onclick="setVizMode('even')"><b class="block text-xs">Sóng âm đều</b><span class="block text-[10px] font-bold opacity-80">Các thanh nhảy đều nhau, thanh nào cũng sôi động</span></button>
           <button id="viz-mode-uneven" class="chip on !rounded-2xl !py-2.5 text-left" onclick="setVizMode('uneven')"><b class="block text-xs">Sóng âm chênh lệch</b><span class="block text-[10px] font-bold opacity-80">Từ trái sang phải, càng cao càng qua phải (như cũ)</span></button>
         </div>
+      </div>
+
+      <div>
+        <label class="lbl">✨ Hiệu ứng thêm</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button id="viz-fx-0" class="chip on" onclick="setVizFx(0)">Không</button>
+          <button id="viz-fx-1" class="chip" onclick="setVizFx(1)">Phát sáng</button>
+          <button id="viz-fx-2" class="chip" onclick="setVizFx(2)">Hạt sáng</button>
+          <button id="viz-fx-3" class="chip" onclick="setVizFx(3)">Cả hai</button>
+        </div>
+        <p class="text-[11px] font-bold text-slate-500 mt-1.5">Áp dụng cả khi xuất video. Phát sáng tốn máy hơn một chút.</p>
       </div>
 
       <div class="flex gap-2"><button class="btn flex-1" onclick="resetVizEdit()">↺ Đặt lại</button><button class="btn pri flex-1" onclick="closeVizEdit()">Xong</button></div>
@@ -1534,7 +1601,7 @@ html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.d
     let vizOn = false, vizData = null;
 
     const VIZ_N = 128;
-    const VIZ_DEFAULT = { len: 1, bg: 'black', g1: '#0F172A', g2: '#1D4ED8', mode: 'uneven' };
+    const VIZ_DEFAULT = { len: 1, bg: 'black', g1: '#0F172A', g2: '#1D4ED8', mode: 'uneven', fx: 0 };
     const vizCfg = Object.assign({}, VIZ_DEFAULT);
     const vizEditEl = document.getElementById('viz-edit-modal');
     const vizPrev = document.getElementById('viz-edit-preview');
@@ -1655,6 +1722,11 @@ html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.d
       syncVizEditUI();
     }
 
+    function setVizFx(n) {
+      vizCfg.fx = n;
+      syncVizEditUI();
+    }
+
     function resetVizEdit() {
       Object.assign(vizCfg, VIZ_DEFAULT);
       document.getElementById('viz-len').value = 100;
@@ -1666,6 +1738,7 @@ html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.d
     }
 
     function syncVizEditUI() {
+      [0, 1, 2, 3].forEach(k => document.getElementById('viz-fx-' + k).classList.toggle('on', (vizCfg.fx | 0) === k));
       ['black', 'white', 'gradient', 'transparent'].forEach(k => document.getElementById('viz-bg-' + k).classList.toggle('on', vizCfg.bg === k));
       ['even', 'uneven'].forEach(k => document.getElementById('viz-mode-' + k).classList.toggle('on', vizCfg.mode === k));
       document.getElementById('viz-grad-box').classList.toggle('hidden', vizCfg.bg !== 'gradient');
@@ -1768,7 +1841,33 @@ html.dark .to-rose-50,html.dark .to-rose-50\/60,html.dark .to-pink-50\/60,html.d
       }
     }
 
-    function drawVizFrame(dataArray, g2, cv2) {
+    const vizRd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const VIZ_GLOW = { 1: '#E879F9', 2: '#C084FC', 3: '#38BDF8', 4: '#EC4899' };
+    function drawVizSparks(g, cv, data, t) {
+      let lv = 0;
+      for (let i = 0; i < data.length; i++) lv += data[i];
+      lv = lv / data.length / 255;
+      const n = Math.min(36, Math.round(8 + lv * 56)), W = cv.width, H = cv.height, k = W / 800, C = ['#F0ABFC', '#A5B4FC', '#67E8F9', '#FDE68A'];
+      for (let i = 0; i < n; i++) {
+        const u = (t * (.12 + vizRd(i + 7) * .2) + vizRd(i)) % 1;
+        const x = vizRd(i + 3) * W + Math.sin(t * 1.3 + i) * 14 * k, y = H * (1.05 - u * 1.1), r = (1.2 + vizRd(i + 5) * 2.8) * k * (1 - u * .4);
+        g.globalAlpha = Math.max(0, Math.min(1, Math.sin(u * Math.PI) * (.35 + lv * .9)));
+        g.fillStyle = C[i % 4];
+        g.beginPath();
+        g.arc(x, y, r, 0, 6.2832);
+        g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+    function drawVizFrame(dataArray, g2, cv2, tt) {
+      const g = g2 || mainCtx, cv = cv2 || mainCanvas;
+      if (vizCfg.fx & 1) { g.shadowColor = VIZ_GLOW[visualizerStyle] || '#C084FC'; g.shadowBlur = 16 * (cv.width / 800); }
+      drawVizBase(dataArray, g, cv);
+      g.shadowBlur = 0;
+      g.shadowColor = 'transparent';
+      if (vizCfg.fx & 2) drawVizSparks(g, cv, dataArray, tt === undefined ? performance.now() / 1000 : tt);
+    }
+    function drawVizBase(dataArray, g2, cv2) {
       const ctx = g2 || mainCtx, canvas = cv2 || mainCanvas;
       const bufferLength = dataArray.length;
       const L = vizCfg.len;
@@ -3774,6 +3873,16 @@ const kLayout = () => {
     cols[ci].appendChild(b);
   });
 };
+const kSkeleton = () => {
+  const g = $('kl-grid'), n = kCols();
+  g.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'flex-1 min-w-0 flex flex-col gap-3';
+    [110, 150, 90, 130].forEach((h, k) => { const d = document.createElement('div'); d.className = 'kl-skel'; d.style.height = h + ((i + k) % 3) * 14 + 'px'; c.appendChild(d); });
+    g.appendChild(c);
+  }
+};
 const kMsg = (t, tone) => { const m = $('kl-msg'); m.textContent = t || ''; m.className = 'text-center text-xs font-bold ' + (tone === 'err' ? 'text-rose-500' : 'text-slate-500'); };
 const kShow = () => {
   const need = !K.key;
@@ -3790,7 +3899,7 @@ const kLoad = async (reset) => {
   }
   if (!K.key) { kShow(); return; }
   if (K.busy && !reset) return;
-  if (reset) { K.items = []; K.page = 0; K.next = true; kLayout(); }
+  if (reset) { K.items = []; K.page = 0; K.next = true; kLayout(); kSkeleton(); }
   if (!K.next) return;
   const my = ++K.seq;
   K.busy = true;
@@ -3807,6 +3916,7 @@ const kLoad = async (reset) => {
   } catch (e) {
     if (my !== K.seq) return;
     K.next = false;
+    kLayout();
     if (e.message === 'KEY') { kMsg('API key KLIPY không hợp lệ hoặc đã hết hạn. Bấm "Đổi API key" để nhập lại.', 'err'); }
     else kMsg('Không kết nối được tới KLIPY. Kiểm tra mạng rồi thử lại.', 'err');
   } finally {
@@ -5071,7 +5181,7 @@ const fxStart = async () => {
       fft(pcm, end, tau, raw);
       const data = mode === 'even' ? evenSpectrum(raw, sr, N, st, 1 / FX_FPS) : raw;
       paintVizBg(og, oc);
-      drawVizFrame(data, og, oc);
+      drawVizFrame(data, og, oc, i / FX_FPS);
       const vf = new VideoFrame(oc, { timestamp: Math.round(i * 1e6 / FX_FPS), duration: Math.round(1e6 / FX_FPS) });
       venc.encode(vf, { keyFrame: i % 60 === 0 });
       vf.close();
@@ -5652,6 +5762,109 @@ CVUI.boot();
   sync();
 })();
 
+const FXUI = (() => {
+  const root = document.documentElement, KEY = 'bv_fx';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const weak = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
+  const pref = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const isOn = () => { const p = pref(); return p === 'on' ? true : p === 'off' ? false : !(reduce || weak); };
+  const apply = () => root.classList.toggle('fx', isOn());
+  let pt = null;
+  document.addEventListener('pointerdown', e => {
+    pt = { x: e.clientX, y: e.clientY };
+    if (!isOn() || e.button > 0) return;
+    const el = e.target.closest && e.target.closest('.btn,.chip,.pill-tab,.more-card');
+    if (!el || el.disabled) return;
+    const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement('span');
+    s.className = 'fx-rip';
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    el.appendChild(s);
+    setTimeout(() => s.remove(), 650);
+  }, { passive: true });
+  let raf = 0, last = null;
+  document.addEventListener('pointermove', e => {
+    if (!isOn() || e.pointerType === 'touch') return;
+    last = e;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const el = last.target.closest && last.target.closest('.more-card,.kl-card');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', last.clientX - r.left + 'px');
+      el.style.setProperty('--my', last.clientY - r.top + 'px');
+    });
+  }, { passive: true });
+
+  let bc, bg, parts = [], braf = 0;
+  const COLORS = ['#A78BFA', '#F472B6', '#FBBF24', '#34D399', '#60A5FA'];
+  let lastTs = 0;
+  const step = ts => {
+    const k = lastTs ? Math.min(3, (ts - lastTs) / 16.67) : 1;
+    lastTs = ts;
+    const r = bc.width / innerWidth;
+    bg.setTransform(r, 0, 0, r, 0, 0);
+    bg.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life > 0);
+    parts.forEach(p => {
+      p.x += p.vx * k; p.y += p.vy * k; p.vy += .12 * k; p.vx *= Math.pow(.985, k); p.life -= .022 * k;
+      bg.globalAlpha = Math.max(0, p.life);
+      bg.fillStyle = p.c;
+      bg.beginPath();
+      bg.arc(p.x, p.y, p.r * p.life + .4, 0, 6.3);
+      bg.fill();
+    });
+    bg.globalAlpha = 1;
+    braf = parts.length ? requestAnimationFrame(step) : 0;
+    if (!parts.length) { bg.clearRect(0, 0, innerWidth, innerHeight); lastTs = 0; }
+  };
+  const burst = (x, y, n = 14) => {
+    if (!isOn()) return;
+    if (!bc) {
+      bc = document.createElement('canvas');
+      bc.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95';
+      document.body.appendChild(bc);
+      bg = bc.getContext('2d');
+    }
+    const r = Math.min(2, window.devicePixelRatio || 1);
+    if (bc.width !== Math.round(innerWidth * r)) { bc.width = Math.round(innerWidth * r); bc.height = Math.round(innerHeight * r); }
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 2.2 + Math.random() * 3.6;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2 + Math.random() * 2.6, c: COLORS[i % 5], life: 1 });
+    }
+    if (!braf) braf = requestAnimationFrame(step);
+  };
+  const toast = window.showToast;
+  window.showToast = function (m, snd) {
+    toast.apply(this, arguments);
+    if (snd === 'success') burst(innerWidth / 2, innerHeight - 46);
+  };
+
+  const swap = run => {
+    if (!isOn()) { run(); return; }
+    if (!document.startViewTransition) {
+      root.classList.add('fx-fade');
+      run();
+      setTimeout(() => root.classList.remove('fx-fade'), 450);
+      return;
+    }
+    const x = pt ? pt.x : innerWidth - 40, y = pt ? pt.y : 40, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const t = document.startViewTransition(run);
+    t.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 560, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  };
+
+  const boot = () => {
+    apply();
+    const sw = document.getElementById('fx-sw'), sub = document.getElementById('fx-sub');
+    if (!sw) return;
+    sw.checked = isOn();
+    if (reduce || weak) sub.textContent = reduce ? 'Máy đang bật giảm chuyển động nên hiệu ứng tắt mặc định.' : 'Máy cấu hình thấp nên hiệu ứng tắt mặc định để giữ máy mượt.';
+    sw.onchange = () => { try { localStorage.setItem(KEY, sw.checked ? 'on' : 'off'); } catch (e) {} apply(); if (sw.checked) burst(innerWidth / 2, innerHeight / 2, 18); };
+  };
+  return { boot, swap, burst, isOn };
+})();
+FXUI.boot();
+
 (() => {
   const KEY = 'bv_theme', DEF = { mode: 'auto', from: '16:00', to: '07:00' };
   const okT = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
@@ -5693,10 +5906,13 @@ CVUI.boot();
   };
   const apply = () => {
     const d = isDark(), was = root.classList.contains('dark');
-    root.classList.toggle('dark', d);
-    if (meta) meta.setAttribute('content', d ? '#0B0A1A' : metaLight);
-    paintUI(d);
-    if (d !== was) window.dispatchEvent(new Event('themechange'));
+    const run = () => {
+      root.classList.toggle('dark', d);
+      if (meta) meta.setAttribute('content', d ? '#0B0A1A' : metaLight);
+      paintUI(d);
+      if (d !== was) window.dispatchEvent(new Event('themechange'));
+    };
+    if (d !== was) FXUI.swap(run); else run();
   };
   const open = () => { $t('theme-modal').classList.add('open'); apply(); };
   const close = () => $t('theme-modal').classList.remove('open');
